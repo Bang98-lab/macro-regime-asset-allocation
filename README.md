@@ -1,2 +1,34 @@
-# macro-regime-asset-allocation
-Empirical research on macro-regime-based tactical asset allocation and portfolio risk management
+# 거시경제 국면별 글로벌 자산배분 연구
+
+미국의 성장과 물가 지표를 반영해 매월 투자 비중을 바꾸면 고정 비중을 유지할 때와 비교해 거래비용 차감 후 원화 수익률이 개선될까?
+
+두 전략은 같은 ETF 다섯 종목을 사용한다. 고정 목표 비중을 유지하는 **전략적 자산배분(SAA)** 과 경제 국면에 따라 비중을 조정하는 **전술적 자산배분(TAA)** 의 월별 순수익률 차이를 검정한다.
+
+## 개발 표본에서 확인한 환율 효과
+
+2010년 1월부터 2017년 12월까지 96개월을 분석했다. 미국 단기국채 ETF인 BIL의 연환산 변동성은 달러 기준 0.11%, 원화 기준 9.57%였다. 글로벌 주식 ETF인 ACWI에서는 원화 환산 후 변동성이 낮아졌다. 이 기간 ACWI의 달러 수익률과 원·달러 환율 변화율의 상관계수는 −0.709였다.
+
+[전체 결과표와 데이터 검증 기록](docs/03_market_data.md)에서 통화별 수익률 계산 과정과 환율 결측 처리 기준을 확인할 수 있다.
+
+## 실행 방법
+
+Python 3.12 환경에서 저장소 최상위 폴더를 열고 실행한다.
+
+```bash
+python -m pip install -r requirements.txt
+python -m unittest discover -s tests -v
+python market_data.py
+```
+
+테스트는 가상 데이터로 실행한다. 실제 분석은 Yahoo Finance와 FRED에 접속하며 실행 시각별로 `data/local/`에 CSV와 검증 기록을 저장한다. [Windows 가상환경 설정](docs/03_market_data.md#실행)
+
+## 연구 설계와 진행 범위
+
+| 자료 | 내용 |
+|---|---|
+| [연구계획서](docs/01_research_design.md) | 연구 질문, 가설과 검정 방법 |
+| [투자정책서](docs/02_investment_policy.md) | 모의운용 조건과 비교 기준 |
+| [데이터 처리 코드](market_data.py) | 거래일 대조, 환산 수익률 검산, 기초 통계 |
+| [단위 테스트](tests/test_market_data.py) | 환율 반영, 과거 환율 선택, 오류 입력, 상관계수 |
+
+현재 결과는 개발 표본의 자산별 기초 통계다. 2018~2020년은 검증용으로, 2021년 1월~2026년 10월은 최종 평가용으로 남겨 두었다. 전략별 성과 비교와 가설검정은 아직 수행하지 않았다.
