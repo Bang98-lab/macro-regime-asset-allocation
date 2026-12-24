@@ -34,3 +34,10 @@ class TestReturns(unittest.TestCase):
                       (self.p, self.fx.shift(freq="31D"))]:
             with self.subTest(rows=len(p)), self.assertRaises(ValueError):
                 calculate(p, fx)
+
+    def test_asset_fx_correlation(self):
+        self.fx.iloc[1] = 1100
+        self.p.iloc[1, 0] = 110
+        report = calculate(self.p, self.fx)["summary"]
+        self.assertAlmostEqual(report.loc["ACWI", "usd_fx_correlation"], 1.)
+        self.assertTrue(pd.isna(report.loc["AGG", "usd_fx_correlation"]))

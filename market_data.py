@@ -65,6 +65,7 @@ def calculate(prices, fx):
     np.testing.assert_allclose(krw, direct, atol=1e-12, rtol=0)
     summary = pd.DataFrame({
         "months": krw.count(),
+        "usd_fx_correlation": usd.assign(fx=fx_return).corr().loc[ASSETS, "fx"],
         "usd_volatility": usd.std(ddof=1) * np.sqrt(12),
         "monthly_mean": krw.mean(),
         "cagr": (1 + krw).prod() ** (12 / len(krw)) - 1,
