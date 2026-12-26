@@ -19,9 +19,11 @@ python -m pip install -r requirements.txt
 python -m unittest discover -s tests -v
 python market_data.py
 python saa.py
+python macro.py
+python regime_test.py
 ```
 
-테스트는 가상 데이터로 실행한다. 실제 분석은 Yahoo Finance와 FRED에 접속하며 실행 시각별로 `data/local/`에 CSV와 검증 기록을 저장한다. [Windows 가상환경 설정](docs/03_market_data.md#실행)
+테스트는 가상 데이터로 실행한다. 실제 분석은 Yahoo Finance, FRED, ALFRED에 접속하며 실행 시각별로 `data/local/`에 CSV와 검증 기록을 저장한다. [Windows 가상환경 설정](docs/03_market_data.md#실행)
 
 ## 연구 설계와 진행 범위
 
@@ -33,4 +35,8 @@ python saa.py
 | [단위 테스트](tests/test_market_data.py) | 환율 반영, 과거 환율 선택, 오류 입력, 상관계수 |
 
 [전략적 자산배분 분석](docs/04_saa.md)에서 초기안의 변동성은 연 6.39%, 최소분산안은 6.28%였다. 추정 기간을 바꾸면 자산별 비중이 크게 달라졌다. [최적화 코드](saa.py)와 [검증 테스트](tests/test_saa.py)를 함께 제공한다.
- 2018~2020년은 검증용으로, 2021년 1월~2026년 10월은 최종 평가용으로 남겨 두었다. 전략별 성과 비교와 가설검정은 아직 수행하지 않았다.
+ 2018~2020년은 검증용으로, 2021년 1월~2026년 10월은 최종 평가용으로 남겨 두었다. 거래비용을 반영한 전략 간 비교(H3)는 아직 수행하지 않았다.
+
+## 경제 국면과 다음 달 수익률
+
+[월말 공개본을 이용한 분석과 H1 검정](docs/05_regimes.md)에서 96개월 중 15개월은 나중에 수정된 값을 적용할 때 분류가 달라졌다. 당시에 확인 가능했던 값으로 검정한 결과, 5개 ETF 모두 국면별 월평균 수익률 차이가 유의하지 않았다. [분류 코드](macro.py)와 [검정 코드](regime_test.py)를 분리해 사후 수정 자료가 검정에 들어가지 않도록 했다.
