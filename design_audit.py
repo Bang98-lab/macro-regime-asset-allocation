@@ -111,6 +111,7 @@ def check_market():
                 values[m] = float(value)
     if set(values) != set(LONG):
         raise ValueError("Missing market months")
+    return values
 
 
 def main():
