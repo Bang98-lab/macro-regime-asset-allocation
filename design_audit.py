@@ -114,7 +114,7 @@ def check_market():
     return values
 
 
-def main():
+def early_market():
     ROOT.mkdir(parents=True, exist_ok=True)
     path = ROOT / "etf.csv"
     if not path.exists():
@@ -124,7 +124,12 @@ def main():
         p["Adj Close"].to_csv(path)
     prices = pd.read_csv(path, index_col=0, parse_dates=True)
     fx = pd.read_csv(cached("fx.csv", FX), index_col=0, parse_dates=True, na_values=["."])
-    print("Trading days, marks, FX carry:", check_prices(prices, fx.DEXKOUS))
+    return prices, fx.DEXKOUS
+
+
+def main():
+    prices, spot = early_market()
+    print("Trading days, marks, FX carry:", check_prices(prices, spot))
     check_market()
     ip, cpi = philly("ipt"), philly("pcpi")
     long_obs = [check_inputs(ip[v], cpi[v], v) for v in LONG-1]
