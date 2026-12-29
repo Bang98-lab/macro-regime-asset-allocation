@@ -2,7 +2,7 @@
 
 가상의 국내 연기금이 해외자산을 운용할 때 **달러를 같은 금액만큼 보유해도 미국 중기 국채가 단기 국채에 비해 원화 손실을 더 줄일까?** 같은 날짜에 다른 자산은 그대로 두고 미국 7~10년 국채 ETF(IEF)를 1~3개월 국채 ETF(BIL)로 교체해 비교한다.
 
-**현재 4단계 · 데이터 점검 및 재현**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. 지금 재현할 수 있는 결과는 환율·거래일 점검과 ETF 가격 결합이다. 새 가설검정과 환헤지 비율 선정은 아직 진행하지 않았다.
+**4단계 진행 중 · 5단계 보류**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. 지금 재현할 수 있는 결과는 환율·거래일 점검과 ETF 가격 결합이다. 원·달러 1개월물 선물환의 과거 매입 호가와 기관별 실행 비용을 확보하지 못했다. 새 가설검정과 환헤지 비율 선정은 보류한다.
 
 [연구 문서](docs/pension/) · [데이터와 변수 설명](data/README.md) · [상세 실행 안내와 오류 해결](docs/pension/04_Reproduction.md) · [분석 입력 생성 코드](pension_data.py)
 
@@ -78,10 +78,11 @@ macOS 또는 Linux
 | 02 | [선행연구](docs/pension/02_Pension_Literature_Review.md) · [PDF](docs/pension/02_Pension_Literature_Review.pdf) | 국내외 문헌과 연기금 사례에서 확인한 조건 |
 | 03 | [가설 명세서](docs/pension/03_Pension_Hypotheses.md) · [PDF](docs/pension/03_Pension_Hypotheses.pdf) | 주 가설, 손실액의 정의, 반대 결과와 기각 실패의 해석 |
 | 04 | [데이터 점검](docs/pension/04_Pension_Data_Audit.md) · [PDF](docs/pension/04_Pension_Data_Audit.pdf) | 거래일·환율 결측과 선물환 호가의 가용성 |
+| 04-1 | [선물환 확보 계획과 조회 문안](docs/pension/04_1_FX_Acquisition.md) · [월별 요청표](docs/pension/04_FX_Request.csv) | 세 달의 표본, 거래 조건과 비용 확인, 대안별 한계 |
 
 **4단계 재현 자료**　[환율 원본](data/raw/) · [전처리 CSV](data/processed/) · [합성 ETF 예제](data/examples/synthetic_etf.csv) · [실행 안내](docs/pension/04_Reproduction.md)
 
-**다음 단계**　급락 기준, 검정력, 평가 기간과 정책 판단 기준을 고정한다.
+**4단계에 남은 일**　표본 호가를 대조하고 전체 기간의 자료 범위와 실행 비용을 확인한다. 거래소 선물로의 변경이나 분석 기간 단축은 확정하지 않았다.
 
 ## 세 질문을 어떻게 검증할까?
 
