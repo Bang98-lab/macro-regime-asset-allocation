@@ -2,7 +2,7 @@
 
 [처음부터 실행](../README.md) · [실행 경로별 설명](../docs/pension/04_Reproduction.md) · [기준 검증 기록](../docs/pension/04_coverage.json)
 
-**적용 범위**　4단계 개발 자료의 시작일은 2008-03-31, 종료 경계는 2017-12-31이다. 마지막 미국 거래일은 2017-12-29다. 단위는 일별 가격이며 아직 수익률, 급락 여부, 투자 비중, 선물환 수익을 계산하지 않았다. 기존 거시경제 연구와 월간 예비분석은 별도 자료를 사용한다.
+**적용 범위**　4단계 개발 자료의 시작일은 2008-03-31, 종료 경계는 2017-12-31이다. 마지막 미국 거래일은 2017-12-29다. 단위는 일별 가격이며 아직 수익률, 급락 여부, 정책별 성과를 계산하지 않았다. 기존 거시경제 연구와 월간 예비분석은 별도 자료를 사용한다.
 
 ## 1. 파일 목록과 출처
 
@@ -80,3 +80,11 @@ CSV는 UTF-8이며 구분자는 쉼표, 소수점은 마침표다. 날짜는 `YY
 로컬 `manifest.json`에는 source, synthetic_etf, rows, 가격 입력의 prices_sha256, 결합표의 panel_sha256, 두 환율 파일의 fx_sha256이 있다. synthetic_etf는 내장 예제 여부만 표시한다. 사용자가 넣은 가격의 출처나 진위를 자동 인증하지 않는다.
 
 해시가 같으면 두 파일이 바이트 단위로 일치한다. 다를 때는 원자료 개정, 정밀도, 열 순서, 줄바꿈을 함께 확인한다. 파일에 손으로 값을 채워 기준 숫자에 맞추지 않는다.
+
+## 4. RQ3 전용 입력
+
+[4-3 재현 절차](../docs/pension/04_3_Rebalancing.md)에 따라 같은 download 폴더로 생성한다. 실제 가격은 개인별 로컬 폴더에만 저장한다.
+
+- sessions.csv는 미국 거래일 2,458개를 모두 담는다. date, 5종 달러 수정종가, krw_per_usd, has_fx, monthly_review, quarterly_review, possible_fill 순이다. 환율 공란 23일은 원화 평가만 제외한다. possible_fill은 직전 거래일이 월말 판단일이었는지 나타낸다. 실제 매매 여부는 해당 계정의 정책이 결정한다.
+- [review_calendar.csv의 공개본](../docs/pension/04_3_calendar.csv)은 판단일 review_date, 분기말 여부 quarterly_review, 판단일 환율 관측 여부 review_has_fx, 다음 미국 거래일 next_close, 해당일 환율 관측 여부 fill_has_fx를 담는다.
+- [checks.json의 공개본](../docs/pension/04_3_checks.json)은 실행에 사용한 자료와 일정의 해시 및 관측 수를 담는다. 4-2와 4-3의 source_manifest가 같은지 확인한다.

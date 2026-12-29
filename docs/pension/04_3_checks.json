@@ -1,0 +1,36 @@
+{
+  "scope": "RQ3 development inputs only. No strategy results.",
+  "etf": "Yahoo Finance via yfinance, USD adjusted close",
+  "fx": "Federal Reserve Board H.10 via FRED, DEXKOUS, KRW per USD, New York noon",
+  "source_manifest": {
+    "source": "download",
+    "synthetic_etf": false,
+    "rows": 2458,
+    "prices_sha256": "4427c2b3f67e4d396540260be4df6b5b31fc29e4bb2eccf995f285c462477754",
+    "panel_sha256": "89aca578f9d2d32bbe281d8ca5e9eaf7927f2e1e96c47ed24a95a8592b9c8eba",
+    "fx_sha256": {
+      "early_fx": "0a36933f918a88bdf3c8a330f4b9dd7a68a4467f5c62cbc28f07e73d293c4907",
+      "late_fx": "089f55aad075456871a62739dce6871b988199c72a1847f71ff6c8f9287a8131"
+    }
+  },
+  "start": "2008-03-31",
+  "end": "2017-12-29",
+  "sessions": 2458,
+  "krw_marks": 2435,
+  "monthly_reviews": 116,
+  "quarterly_reviews": 38,
+  "missing_review_fx": [
+    "2010-12-31"
+  ],
+  "missing_fill_fx": [],
+  "files": {
+    "sessions.csv": {
+      "rows": 2458,
+      "sha256": "d07276edcf1916b1e9d5b4b80b848af27ea781662f66020196e6bae4f31e6e67"
+    },
+    "review_calendar.csv": {
+      "rows": 116,
+      "sha256": "aa1818c62e97f47d25ae566ec11df6dc5e96d8e1e21f789ae4d678f1e0a2fb34"
+    }
+  }
+}

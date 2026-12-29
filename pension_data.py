@@ -177,7 +177,7 @@ def exact_inputs(prices, daily, marks):
     return tables
 
 
-def export_inputs(folder, daily, marks):
+def verified_download(folder, daily):
     """Check the original download against the recorded manifest and rebuilt join."""
     meta = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
     if meta.get("source") != "download" or meta.get("synthetic_etf") is not False:
@@ -192,6 +192,11 @@ def export_inputs(folder, daily, marks):
     if meta.get("panel_sha256") != sha256(rebuilt).hexdigest():
         raise ValueError("Panel digest mismatch")
     verify({folder / "panel.csv": rebuilt})
+    return prices, meta, digest
+
+
+def export_inputs(folder, daily, marks):
+    prices, meta, digest = verified_download(folder, daily)
     tables = exact_inputs(prices, daily, marks)
     files = {name: as_csv(frame) for name, frame in tables.items()}
     summary = {
@@ -210,6 +215,61 @@ def export_inputs(folder, daily, marks):
           + " | " + dest.as_posix())
 
 
+def rebalance_tables(prices, daily, marks):
+    """Keep every US session for trades. FX is only for KRW reporting."""
+    sessions = panel(prices, daily, "download").drop(columns="source")
+    dates = sessions.date
+    monthly = marks[marks.frequency == "monthly"].reset_index(drop=True)
+    ends = monthly.scheduled_date
+    if (not ends.equals(dates.groupby(dates.dt.to_period("M")).last().reset_index(drop=True))
+            or not daily.has_fx.iloc[[0, -1]].all()):
+        raise ValueError("Invalid session boundaries")
+    # Initial allocation at the first close. The terminal close has no next fill.
+    review = dates.isin(ends.iloc[1:-1])
+    sessions["monthly_review"] = review
+    sessions["quarterly_review"] = review & dates.dt.month.isin([3, 6, 9, 12])
+    sessions["possible_fill"] = review.shift(1, fill_value=False)
+    calendar = sessions.loc[review, ["date", "quarterly_review", "has_fx"]].copy()
+    calendar.columns = ["review_date", "quarterly_review", "review_has_fx"]
+    calendar["next_close"] = dates.shift(-1)[review]
+    calendar["fill_has_fx"] = sessions.has_fx.shift(-1)[review].astype(bool)
+    if (calendar.isna().any().any()
+            or not (calendar.next_close > calendar.review_date).all()
+            or not calendar.next_close.is_unique):
+        raise ValueError("Invalid trade timing")
+    return {"sessions.csv": sessions, "review_calendar.csv": calendar}
+
+
+def export_rebalance(folder, daily, marks):
+    prices, meta, digest = verified_download(folder, daily)
+    tables = rebalance_tables(prices, daily, marks)
+    sessions, calendar = tables["sessions.csv"], tables["review_calendar.csv"]
+    files = {k: as_csv(v) for k, v in tables.items()}
+    summary = {
+        "scope": "RQ3 development inputs only. No strategy results.",
+        "etf": "Yahoo Finance via yfinance, USD adjusted close",
+        "fx": "Federal Reserve Board H.10 via FRED, DEXKOUS, KRW per USD, New York noon",
+        "source_manifest": meta,
+        "start": str(sessions.date.iloc[0].date()),
+        "end": str(sessions.date.iloc[-1].date()),
+        "sessions": len(sessions),
+        "krw_marks": int(sessions.has_fx.sum()),
+        "monthly_reviews": len(calendar),
+        "quarterly_reviews": int(calendar.quarterly_review.sum()),
+        "missing_review_fx": calendar.loc[~calendar.review_has_fx, "review_date"]
+                                      .dt.strftime("%Y-%m-%d").tolist(),
+        "missing_fill_fx": calendar.loc[~calendar.fill_has_fx, "next_close"]
+                                    .dt.strftime("%Y-%m-%d").tolist(),
+        "files": {name: {"rows": len(tables[name]), "sha256": sha256(blob).hexdigest()}
+                  for name, blob in files.items()},
+    }
+    files["checks.json"] = (json.dumps(summary, indent=2) + "\n").encode()
+    dest = LOCAL / f"rebalance-{digest[:12]}"
+    save_local(dest, files)
+    print(f"OK rebalance | sessions={len(sessions)} | reviews={len(calendar)} | "
+          f"quarterly={summary['quarterly_reviews']} | {dest.as_posix()}")
+
+
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     commands = parser.add_subparsers(dest="mode", required=True)
@@ -221,6 +281,8 @@ def main(argv=None):
         "prices", type=Path)
     commands.add_parser("inputs", help="Export unhedged exact-date data").add_argument(
         "folder", type=Path, nargs="?", help="Existing download folder, otherwise request data")
+    commands.add_parser("rebalance", help="Prepare all sessions and next-close calendar").add_argument(
+        "folder", type=Path, help="Existing download directory")
     old = commands.add_parser("archive", help="Verify two original private ETF snapshots")
     old.add_argument("early", type=Path)
     old.add_argument("late", type=Path)
@@ -240,6 +302,8 @@ def main(argv=None):
     elif args.mode == "inputs":
         folder = args.folder or local_panel("download", daily, None)
         export_inputs(folder, daily, marks)
+    elif args.mode == "rebalance":
+        export_rebalance(args.folder, daily, marks)
     elif args.mode == "archive":
         result = audit.audit_files(dict(RAW, early_etf=args.early, late_etf=args.late))
         if result != reference():

@@ -1,8 +1,8 @@
-# 주식 급락기에 원화 손실을 줄인 건 미국 국채일까, 달러일까?
+# 한국 기관투자자의 글로벌 멀티에셋 위험관리
 
-가상의 국내 연기금이 해외자산을 운용할 때 **달러를 같은 금액만큼 보유해도 미국 중기 국채가 단기 국채에 비해 원화 손실을 더 줄일까?** 같은 날짜에 다른 자산은 그대로 두고 미국 7~10년 국채 ETF(IEF)를 1~3개월 국채 ETF(BIL)로 교체해 비교한다.
+**주식이 급락했을 때 원화 손실을 줄인 건 미국 국채였을까, 달러였을까?** 가상 연기금이 주식 비중 60%를 목표로 운용하다 50%까지 내려갔다면, 방어자산을 팔아 곧바로 60%를 회복할지 55%까지만 조정할지도 검토한다.
 
-**4단계 진행 중 · 5단계 보류**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. ETF 5종과 현물환율을 결합한 [무헤지 평가 자료](docs/pension/04_2_Inputs.md)는 2,435일, 주간 496구간, 월간 115구간이다. 원·달러 1개월 선물환의 체결 조건과 비용을 확인한 계약은 117개 후보 중 0개다. 새 가설검정과 환헤지 비율 선정은 보류한다.
+**4단계 · 개발 자료 확인**　[무헤지 평가 자료](docs/pension/04_2_Inputs.md)와 [리밸런싱용 거래일 자료](docs/pension/04_3_Rebalancing.md)는 같은 ETF 5종과 현물환율에서 만들었다. 실제 시세로 입력 자료를 검증하고 합성 가격으로 주문·비용 규칙을 시험했다. 실제 백테스트 성과와 가설검정 결과는 아직 없다.
 
 [연구 문서](docs/pension/) · [데이터와 변수 설명](data/README.md) · [상세 실행 안내와 오류 해결](docs/pension/04_Reproduction.md) · [분석 입력 생성 코드](pension_data.py)
 
@@ -70,26 +70,44 @@ macOS 또는 Linux
 
 성공하면 `OK inputs`와 새 결과 경로가 표시된다. [파일별 사용법과 제외 기준](docs/pension/04_2_Inputs.md)을 확인한다. 이미 가격 CSV가 있으면 [보유 파일로 실행하는 방법](docs/pension/04_Reproduction.md)을 이용한다. 원본 두 개의 정확한 일치를 확인하는 `archive`는 별도의 선택 절차다.
 
+### 5. 리밸런싱용 거래일 자료 준비하기
+
+4번에서 출력된 `download-…` 폴더를 사용한다. 아래 경로는 이번 실행 예시로, 끝의 12자를 자신의 실행 결과에 맞춘다. 이미 다운로드한 폴더가 있으면 4번을 반복할 필요가 없다.
+
+Windows PowerShell
+
+```powershell
+.\.venv\Scripts\python.exe pension_data.py rebalance data/local/step04/download-4427c2b3f67e
+```
+
+macOS 또는 Linux
+
+```bash
+.venv/bin/python pension_data.py rebalance data/local/step04/download-4427c2b3f67e
+```
+
+`OK rebalance | sessions=2458 | reviews=116 | quarterly=38`과 결과 경로를 확인한다. **RQ3에는 sessions.csv를 사용한다.** 4번의 daily.csv는 환율 결측일 23개가 빠져 있다. 실제 매매에는 그날의 ETF 가격도 필요하다.
+
 ## 연구 설계 · 2026.12.29
 
 | 순서 | 문서 | 결정할 내용 |
 |---|---|---|
-| 01 | [연구과제 정의서](docs/pension/01_Pension_Research_Brief.md) | 위원회의 의사결정 범위와 네 가지 비교안 |
-| 02 | [선행연구](docs/pension/02_Pension_Literature_Review.md) · [PDF](docs/pension/02_Pension_Literature_Review.pdf) | 국내외 문헌과 연기금 사례에서 확인한 조건 |
-| 03 | [가설 명세서](docs/pension/03_Pension_Hypotheses.md) · [PDF](docs/pension/03_Pension_Hypotheses.pdf) | 주 가설, 손실액의 정의, 반대 결과와 기각 실패의 해석 |
-| 04 | [데이터 점검](docs/pension/04_Pension_Data_Audit.md) · [PDF](docs/pension/04_Pension_Data_Audit.pdf) | 거래일·환율 결측과 선물환 호가의 가용성 |
-| 04-1 | [선물환 확보 계획과 조회 문안](docs/pension/04_1_FX_Acquisition.md) · [월별 요청표](docs/pension/04_FX_Request.csv) | 세 달의 표본, 거래 조건과 비용 확인, 대안별 한계 |
+| 01 | [연구과제 정의서](docs/pension/01_Pension_Research_Brief.md) | 위원회의 의사결정 범위와 세 질문 |
+| 02 | [선행연구](docs/pension/02_Pension_Literature_Review.md) | 국내외 문헌과 연기금 사례에서 확인한 조건 |
+| 03 | [가설 명세서](docs/pension/03_Pension_Hypotheses.md) | 주 가설, 손실액의 정의, 반대 결과와 기각 실패의 해석 |
+| 04 | [데이터 점검](docs/pension/04_Pension_Data_Audit.md) | 미국 거래일과 환율 결측 처리 |
 | 04-2 | [무헤지 평가 자료](docs/pension/04_2_Inputs.md) · [검증 기록](docs/pension/04_2_inputs.json) | 일별 관측값, 주간·월간 연속 평가일 쌍, 환헤지 자료 제외 근거 |
+| 04-3 | [리밸런싱 정책과 입력](docs/pension/04_3_Rebalancing.md) · [일정](docs/pension/04_3_calendar.csv) · [검증 기록](docs/pension/04_3_checks.json) | 월말 판단, 다음 종가 체결과 비용 처리 |
 
 **4단계 재현 자료**　[환율 원본](data/raw/) · [전처리 CSV](data/processed/) · [합성 ETF 예제](data/examples/synthetic_etf.csv) · [실행 안내](docs/pension/04_Reproduction.md)
 
-**4단계에 남은 일**　표본 호가를 대조하고 전체 기간의 자료 범위와 실행 비용을 확인한다. 거래소 선물로의 변경이나 분석 기간 단축은 확정하지 않았다.
+**실제 전략 평가 전**　급락 판정과 검정력, 비용 가정, 비열등성 허용폭과 표본 외 검증 기간을 정한다. [운용 규칙 코드](pension_rebalance.py) · [검증 테스트](tests/test_pension_rebalance.py)
 
 ## 세 질문을 어떻게 검증할까?
 
 1. **국채와 달러의 기여**　미국 국채의 원화 수익률을 달러 총수익률, 원/달러 환율 변화율, 두 값의 곱으로 나눈다. 각 항의 기여를 같은 급락 기간에 비교한다.
 2. **평소의 분산과 급락기의 방어**　평소에는 계정 변동성을, 급락기에는 계정이 실제로 잃은 원화 금액을 비교한다. 주 검정은 무헤지 상태의 중기·단기 국채 비교 하나다. 금과 종합채권은 탐색 대상으로 둔다.
-3. **헤지 정책**　자산별 위험과 계정 전체의 달러 매도 규모를 구분한다. 큰 손실의 감소폭과 비용 차감 후 장기 수익률 조건을 함께 평가한다. 매도 호가와 비용을 검증하기 전에는 최적 헤지율을 제시하지 않는다.
+3. **리밸런싱 정책**　주식 목표 비중을 정기적으로 복원할 때와 허용범위를 벗어나야 거래할 때의 원화 손실·장기 수익률·회전율을 비교한다. 부분 복원, 단순 보유와 비대칭 규칙도 검토한다.
 
 ### 주 지표는 원화 손실 감소액이다
 
@@ -112,6 +130,11 @@ macOS 또는 Linux
 각 구간에는 시작·종료 평가일이 모두 필요하다. 중간에 빠진 날짜를 건너뛰어 연결하지 않는다. **구간 수는 수익률을 계산할 수 있는 횟수다.** 이 중 몇 번이 급락에 해당하는지, 실제로 어느 국채가 유리했는지는 아직 검정하지 않았다.
 
 ## 이전 연구 기록
+
+2026-12-29에 RQ3을 환헤지 규모에서 리밸런싱 정책으로 바꿨다. 다음 자료는 변경 전 기록이며 현재 연구 설계는 위 표의 Markdown을 따른다.
+
+[선물환 자료 조사](docs/pension/04_1_FX_Acquisition.md) · [요청표](docs/pension/04_FX_Request.csv) · [이전 문헌 PDF](docs/pension/02_Pension_Literature_Review.pdf) · [이전 가설 PDF](docs/pension/03_Pension_Hypotheses.pdf) · [이전 자료 점검 PDF](docs/pension/04_Pension_Data_Audit.pdf)
+
 
 [월간 예비분석 보고서](docs/09_krw_findings.md) · [당시 가설](docs/08_krw_design.md) · [분석 코드](krw_study.py) · [전체 실행 순서와 결과표](https://github.com/Bang98-lab/macro-regime-asset-allocation/blob/8d06c619c28ad1fb6d6482037267ebb8b2e04f6f/README.md)
 
