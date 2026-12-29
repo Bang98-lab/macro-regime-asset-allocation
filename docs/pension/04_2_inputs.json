@@ -1,0 +1,31 @@
+{
+  "scope": "RQ1/RQ2 only, unhedged valuation inputs, no returns",
+  "fx": "Federal Reserve Board H.10 via FRED, DEXKOUS, KRW per USD, New York noon",
+  "etf": "Yahoo Finance via yfinance, USD adjusted close",
+  "calendar": "XNYS, Friday week end or calendar month end, exact dates only",
+  "source_manifest": {
+    "source": "download",
+    "synthetic_etf": false,
+    "rows": 2458,
+    "prices_sha256": "4427c2b3f67e4d396540260be4df6b5b31fc29e4bb2eccf995f285c462477754",
+    "panel_sha256": "89aca578f9d2d32bbe281d8ca5e9eaf7927f2e1e96c47ed24a95a8592b9c8eba",
+    "fx_sha256": {
+      "early_fx": "0a36933f918a88bdf3c8a330f4b9dd7a68a4467f5c62cbc28f07e73d293c4907",
+      "late_fx": "089f55aad075456871a62739dce6871b988199c72a1847f71ff6c8f9287a8131"
+    }
+  },
+  "files": {
+    "daily.csv": {
+      "rows": 2435,
+      "sha256": "12c4d77386969c96901165ade64c02dba993c5f71405e1f238b7d5f3443d0de6"
+    },
+    "weekly_pairs.csv": {
+      "rows": 496,
+      "sha256": "94493b88f4d05c58b2a2cac15ba0cab3eaa3e22b32cdd151c31bd042f9152e18"
+    },
+    "monthly_pairs.csv": {
+      "rows": 115,
+      "sha256": "e7cd4e4097a4a1229e55e67b6d89b5f4bc1682130fcefd1ad48a0a116605cb0f"
+    }
+  }
+}

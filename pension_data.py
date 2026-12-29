@@ -148,6 +148,67 @@ def local_panel(mode, daily, path):
     print(f"OK {mode} | rows={len(joined)} | synthetic_etf={meta['synthetic_etf']} | "
           f"{(target / 'panel.csv').as_posix()}")
 
+    return target
+
+
+def exact_inputs(prices, daily, marks):
+    """Keep only observed levels. Pair consecutive scheduled dates before filtering."""
+    levels = panel(prices, daily, "download").set_index("date")
+    levels = levels.loc[:, [*audit.ASSETS, "krw_per_usd"]]
+    observed = levels.dropna()
+    if not observed.index.equals(daily.index[daily.has_fx]):
+        raise ValueError("Unexpected complete dates")
+    tables = {"daily.csv": observed.assign(
+        session_number=levels.index.get_indexer(observed.index) + 1).reset_index()}
+    for freq in ("weekly", "monthly"):
+        grid = marks.loc[marks.frequency == freq].reset_index(drop=True)
+        dates = grid.scheduled_date
+        first, last = dates.shift(), dates
+        mask = first.isin(observed.index) & last.isin(observed.index)
+        if not mask.equals(grid.exact_pair):
+            raise ValueError(f"Unexpected {freq} endpoints")
+        pair = pd.DataFrame({"start_date": first[mask], "end_date": last[mask]})
+        for side in ("start", "end"):
+            pair = pair.join(observed.add_prefix(side + "_"), on=side + "_date",
+                             validate="one_to_one")
+        if pair.isna().any().any() or not (pair.start_date < pair.end_date).all():
+            raise ValueError(f"Invalid {freq} input")
+        tables[f"{freq}_pairs.csv"] = pair
+    return tables
+
+
+def export_inputs(folder, daily, marks):
+    """Check the original download against the recorded manifest and rebuilt join."""
+    meta = json.loads((folder / "manifest.json").read_text(encoding="utf-8"))
+    if meta.get("source") != "download" or meta.get("synthetic_etf") is not False:
+        raise ValueError("Expected a real ETF download directory")
+    raw = folder / "prices.csv"
+    digest = sha256(raw.read_bytes()).hexdigest()
+    if (meta.get("prices_sha256") != digest or meta.get("rows") != len(daily)
+            or meta.get("fx_sha256") != {k: reference()["sha256"][k] for k in RAW}):
+        raise ValueError("Input manifest mismatch")
+    prices = read_prices(raw)
+    rebuilt = as_csv(panel(prices, daily, "download"))
+    if meta.get("panel_sha256") != sha256(rebuilt).hexdigest():
+        raise ValueError("Panel digest mismatch")
+    verify({folder / "panel.csv": rebuilt})
+    tables = exact_inputs(prices, daily, marks)
+    files = {name: as_csv(frame) for name, frame in tables.items()}
+    summary = {
+        "scope": "RQ1/RQ2 only, unhedged valuation inputs, no returns",
+        "fx": "Federal Reserve Board H.10 via FRED, DEXKOUS, KRW per USD, New York noon",
+        "etf": "Yahoo Finance via yfinance, USD adjusted close",
+        "calendar": "XNYS, Friday week end or calendar month end, exact dates only",
+        "source_manifest": meta,
+        "files": {name: {"rows": len(tables[name]), "sha256": sha256(blob).hexdigest()}
+                  for name, blob in files.items()},
+    }
+    files["checks.json"] = (json.dumps(summary, indent=2) + "\n").encode()
+    dest = LOCAL / f"inputs-{digest[:12]}"
+    save_local(dest, files)
+    print("OK inputs | " + " | ".join(f"{k}={len(v)}" for k, v in tables.items())
+          + " | " + dest.as_posix())
+
 
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
@@ -158,6 +219,8 @@ def main(argv=None):
     commands.add_parser("download", help="Request permitted ETF history online via yfinance")
     commands.add_parser("build", help="Load a single adjusted-price CSV").add_argument(
         "prices", type=Path)
+    commands.add_parser("inputs", help="Export unhedged exact-date data").add_argument(
+        "folder", type=Path, nargs="?", help="Existing download folder, otherwise request data")
     old = commands.add_parser("archive", help="Verify two original private ETF snapshots")
     old.add_argument("early", type=Path)
     old.add_argument("late", type=Path)
@@ -174,6 +237,9 @@ def main(argv=None):
         counts = marks.groupby("frequency").exact_pair.sum()
         print(f"OK verify | sessions={len(daily)} | same_date_fx={daily.has_fx.sum()} | "
               f"weekly_pairs={counts['weekly']} | monthly_pairs={counts['monthly']}")
+    elif args.mode == "inputs":
+        folder = args.folder or local_panel("download", daily, None)
+        export_inputs(folder, daily, marks)
     elif args.mode == "archive":
         result = audit.audit_files(dict(RAW, early_etf=args.early, late_etf=args.late))
         if result != reference():

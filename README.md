@@ -2,7 +2,7 @@
 
 가상의 국내 연기금이 해외자산을 운용할 때 **달러를 같은 금액만큼 보유해도 미국 중기 국채가 단기 국채에 비해 원화 손실을 더 줄일까?** 같은 날짜에 다른 자산은 그대로 두고 미국 7~10년 국채 ETF(IEF)를 1~3개월 국채 ETF(BIL)로 교체해 비교한다.
 
-**4단계 진행 중 · 5단계 보류**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. 지금 재현할 수 있는 결과는 환율·거래일 점검과 ETF 가격 결합이다. 원·달러 1개월물 선물환의 과거 매입 호가와 기관별 실행 비용을 확보하지 못했다. 새 가설검정과 환헤지 비율 선정은 보류한다.
+**4단계 진행 중 · 5단계 보류**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. ETF 5종과 현물환율을 결합한 [무헤지 평가 자료](docs/pension/04_2_Inputs.md)는 2,435일, 주간 496구간, 월간 115구간이다. 원·달러 1개월 선물환의 체결 조건과 비용을 확인한 계약은 117개 후보 중 0개다. 새 가설검정과 환헤지 비율 선정은 보류한다.
 
 [연구 문서](docs/pension/) · [데이터와 변수 설명](data/README.md) · [상세 실행 안내와 오류 해결](docs/pension/04_Reproduction.md) · [분석 입력 생성 코드](pension_data.py)
 
@@ -52,23 +52,23 @@ OK demo | rows=2458 | synthetic_etf=True | data/local/step04/demo/panel.csv
 
 [GitHub Actions 실행 기록](https://github.com/Bang98-lab/macro-regime-asset-allocation/actions/workflows/reproduce-data.yml)에서 운영체제별 점검 상태를 확인할 수 있다. [자동 점검 설정](.github/workflows/reproduce-data.yml)은 공개 자료와 합성 예제만 사용한다. 신규 시세 요청은 아래 4번에서 별도로 실행한다.
 
-### 4. 실제 ETF 가격이 필요할 때만 실행하기
+### 4. 실제 ETF와 환율로 무헤지 평가 자료 만들기
 
 이용 권한이 있는 경우 아래 명령으로 2008년 3월 말~2017년 말의 ETF 수정종가를 새로 요청한다. 외부 제공처 상태에 따라 실패하거나 과거에 받은 값과 달라질 수 있다.
 
 Windows PowerShell
 
 ```powershell
-.\.venv\Scripts\python.exe pension_data.py download
+.\.venv\Scripts\python.exe pension_data.py inputs
 ```
 
 macOS 또는 Linux
 
 ```bash
-.venv/bin/python pension_data.py download
+.venv/bin/python pension_data.py inputs
 ```
 
-성공하면 `OK download`와 새 결과 경로가 표시된다. 이미 가격 CSV가 있으면 [보유 파일로 실행하는 방법](docs/pension/04_Reproduction.md)을 이용한다. 원본 두 개의 정확한 일치를 확인하는 `archive`는 별도의 선택 절차다.
+성공하면 `OK inputs`와 새 결과 경로가 표시된다. [파일별 사용법과 제외 기준](docs/pension/04_2_Inputs.md)을 확인한다. 이미 가격 CSV가 있으면 [보유 파일로 실행하는 방법](docs/pension/04_Reproduction.md)을 이용한다. 원본 두 개의 정확한 일치를 확인하는 `archive`는 별도의 선택 절차다.
 
 ## 연구 설계 · 2026.12.29
 
@@ -79,6 +79,7 @@ macOS 또는 Linux
 | 03 | [가설 명세서](docs/pension/03_Pension_Hypotheses.md) · [PDF](docs/pension/03_Pension_Hypotheses.pdf) | 주 가설, 손실액의 정의, 반대 결과와 기각 실패의 해석 |
 | 04 | [데이터 점검](docs/pension/04_Pension_Data_Audit.md) · [PDF](docs/pension/04_Pension_Data_Audit.pdf) | 거래일·환율 결측과 선물환 호가의 가용성 |
 | 04-1 | [선물환 확보 계획과 조회 문안](docs/pension/04_1_FX_Acquisition.md) · [월별 요청표](docs/pension/04_FX_Request.csv) | 세 달의 표본, 거래 조건과 비용 확인, 대안별 한계 |
+| 04-2 | [무헤지 평가 자료](docs/pension/04_2_Inputs.md) · [검증 기록](docs/pension/04_2_inputs.json) | 일별 관측값, 주간·월간 연속 평가일 쌍, 환헤지 자료 제외 근거 |
 
 **4단계 재현 자료**　[환율 원본](data/raw/) · [전처리 CSV](data/processed/) · [합성 ETF 예제](data/examples/synthetic_etf.csv) · [실행 안내](docs/pension/04_Reproduction.md)
 
