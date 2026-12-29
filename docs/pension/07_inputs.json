@@ -1,0 +1,71 @@
+{
+  "sample": "holdout",
+  "etf": "Yahoo Finance Adjusted Close (USD), yfinance 0.2.66",
+  "etf_start_utc": "2026-12-29T16:24:29+00:00",
+  "etf_end_utc": "2026-12-29T16:24:44+00:00",
+  "prices_sha256": "5c385c39f333da1a2f60a949f47e60f97f57646d4b98fcfecde832afae06a010",
+  "assets": [
+    "ACWI",
+    "AGG",
+    "IEF",
+    "GLD",
+    "BIL"
+  ],
+  "fx": "Board of Governors, H.10 DEXKOUS via FRED, KRW/USD New York noon",
+  "fx_url": "https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS&cosd=2017-12-29&coed=2025-12-31",
+  "fx_access_kst": "2026-12-30",
+  "fx_sha256": "3336650514e6a7d6c4799c07a14bc3f5990100d9e652616f32241a6e0a370eb8",
+  "calibration_commit": "0a1236e9216b1a611095a13b3d19eaf86f033d8c",
+  "calibration_sha256": "251f91a817fcfe1800158d75b530866e690fb1b42293dc60189a5d526b160695",
+  "calendar": {
+    "sessions": 2012,
+    "krw_marks": 1989,
+    "missing_fx": [
+      "2018-10-08",
+      "2018-11-12",
+      "2018-12-24",
+      "2019-01-14",
+      "2019-02-20",
+      "2019-10-14",
+      "2019-11-11",
+      "2020-10-12",
+      "2020-11-11",
+      "2020-11-27",
+      "2020-12-24",
+      "2021-01-20",
+      "2021-10-11",
+      "2021-11-11",
+      "2021-12-31",
+      "2022-10-10",
+      "2022-11-11",
+      "2023-10-09",
+      "2023-11-10",
+      "2024-10-14",
+      "2024-11-11",
+      "2025-10-13",
+      "2025-11-11"
+    ],
+    "weekly": {
+      "pairs": 417,
+      "valid": 407,
+      "first": "2017-12-29",
+      "last": "2025-12-26",
+      "missing": [
+        "2020-11-27",
+        "2020-12-24",
+        "2021-12-31",
+        "2022-11-11",
+        "2023-11-10"
+      ]
+    },
+    "monthly": {
+      "pairs": 96,
+      "valid": 94,
+      "first": "2017-12-29",
+      "last": "2025-12-31",
+      "missing": [
+        "2021-12-31"
+      ]
+    }
+  }
+}

@@ -2,6 +2,8 @@
 
 [프로젝트 첫 화면](../../README.md) · [데이터 명세](../../data/README.md) · [이전 연구](../README.md)
 
+[표본 외 검증 보고서](07_Holdout.md) · [개발 보고서](06_Development.md) · [검증 재현 순서](07_Reproduction.md)
+
 ## 읽는 순서
 
 | 단계 | 문서 | 핵심 내용 |
@@ -14,6 +16,7 @@
 | 4-3 | [리밸런싱 설계와 입력](04_3_Rebalancing.md) | 보유량 이월, 월말 판단과 다음 종가 매매, 다섯 정책과 거래비용 |
 | 5 | [분석 계획 v1.0](05_Analysis_Plan.md) | 주 검정, 표본 외 검증, 정책별 허용폭과 합성 자료 검정력 점검 |
 | 6 | [개발 결과](06_Development.md) · [재현](06_Reproduction.md) | 원화 손실 검정, 비용별 정책 비교, 별도 구현으로 교차 검산 |
+| 7 | [표본 외 검증](07_Holdout.md) · [재현](07_Reproduction.md) | 개발 경계를 고정한 2018~2025년 손실 비교와 리밸런싱 |
 
 4-1은 [기존 선물환 자료 조사](../archive/fx/README.md)로 보관했다. 환헤지율은 현재 검정 대상에서 제외했다.
 
@@ -30,3 +33,5 @@
 [공통 설정](05_protocol.json) · [합성 실험 결과](05_power.json) · [검증 목록](05_freeze.json) · [테스트](../../tests/test_pension_protocol.py)
 
 [개발 구간 분석](../../pension_development.py)과 [독립 계산](../../pension_crosscheck.py)에서 실제 시세와 날짜별 장부는 로컬에만 둔다. [개발 경계](06_calibration.json)와 [집계 통계](06_results.json)는 재현용으로 공개한다.
+
+검증 구간은 [자료 기록](07_inputs.json)에서 날짜와 누락 위치를 확인할 수 있다. [검증 통계](07_results.json)와 [정책별 성과](07_policies.csv)를 [검산 코드](../../pension_comparison.py)로 대조한다.

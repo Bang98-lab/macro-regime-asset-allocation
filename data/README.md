@@ -6,7 +6,17 @@
 
 **적용 범위**　4단계 개발 자료의 시작일은 2008-03-31, 종료 경계는 2017-12-31이다. 마지막 미국 거래일은 2017-12-29다. 4단계에서는 일별 가격을 준비한다. [6단계](../docs/pension/06_Reproduction.md)에서 급락과 손실, 리밸런싱 성과를 계산한다. 기존 거시경제 연구와 월간 예비분석은 별도 자료를 사용한다.
 
-## 1. 파일 목록과 출처
+## 검증 구간 자료
+
+[7단계 재현 방법](../docs/pension/07_Reproduction.md) · [입력 식별값과 결측일](../docs/pension/07_inputs.json) · [검증 보고서](../docs/pension/07_Holdout.md)
+
+[검증 구간 공개 환율 CSV](raw/holdout/fx.csv)는 2017-12-29부터 2025-12-31까지 2,089행이다. 2026-12-30 한국 시간에 [연준 H.10 DEXKOUS를 FRED에서 조회](https://fred.stlouisfed.org/graph/fredgraph.csv?id=DEXKOUS&cosd=2017-12-29&coed=2025-12-31)한 파일이다. 출처는 Board of Governors of the Federal Reserve System (US), [South Korean Won to U.S. Dollar Spot Exchange Rate](https://fred.stlouisfed.org/series/DEXKOUS), Federal Reserve Bank of St. Louis다. 원자료의 공란을 유지했다. 개발 마지막 날과 겹치는 첫 환율을 대조했다.
+
+미국 거래일 2,012일 중 원화 평가는 1,989일에 가능했다. 주간 평가일 5개, 월간 평가일 1개에서 환율이 누락됐다. 해당 날짜를 공유하는 구간을 양쪽 모두 제외했다. 달러 ETF 시세에는 결측이 없었다. 달러 평가와 매매에는 모든 미국 거래일을 사용했다.
+
+ETF 5종은 Yahoo Finance의 달러 수정종가다. [검증 코드](../pension_holdout.py)에서 해당 구간 전체를 한 번에 받는다. 검증은 2017-12-29에 새로 시작한다. 서로 다른 시점에 받은 개발·검증 가격 수준을 이어 붙이지 않는다. 파일은 `data/local/step07/` 아래에 저장한다. GitHub에는 [검정 집계](../docs/pension/07_results.json)와 [시나리오별 성과](../docs/pension/07_policies.csv)를 게시했다.
+
+## 1. 개발 구간 파일 목록과 출처
 
 행 수는 헤더를 뺀 값이다. 상대 경로는 이 폴더를 기준으로 읽는다.
 

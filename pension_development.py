@@ -200,7 +200,7 @@ def allocation(s, w, m, common, cut):
     return out, df, pd.DataFrame(leave)
 
 
-def audit_ledger(s, ledger, metrics, moves, policy, bp):
+def audit_ledger(s, ledger, metrics, moves, policy, bp, *, expected_months=DEV["monthly_pairs_after_fx_filter"]):
     """Independently reconstruct pre-trade wealth and gross turnover each session."""
     value = ledger.usd.to_numpy()[:, None] * ledger[["w_" + a for a in ASSETS]].to_numpy()
     prices = s[ASSETS].to_numpy()
@@ -217,17 +217,17 @@ def audit_ledger(s, ledger, metrics, moves, policy, bp):
     monthly, growth = paths.replay(moves, policy, bp)
     close(metrics["monthly"], monthly, "Monthly returns differ from daily ledger")
     close(metrics["cagr"], growth, "CAGR differs from daily ledger")
-    require(metrics["valid_months"] == DEV["monthly_pairs_after_fx_filter"], "Monthly coverage changed")
+    require(metrics["valid_months"] == expected_months, "Monthly coverage changed")
 
 
-def backtests(s):
+def backtests(s, *, expected_months=DEV["monthly_pairs_after_fx_filter"]):
     moves = paths.month_moves(s)
     rows, base, daily = [], {}, []
     for bp in p.POLICY["cost_grid_bp"]:
         for name in rb.POLICIES:
             book = rb.ledger(s, name, bp)
             met = ev.ledger_metrics(book)
-            audit_ledger(s, book, met, moves, name, bp)
+            audit_ledger(s, book, met, moves, name, bp, expected_months=expected_months)
             met.pop("monthly")
             rows.append(dict(cost_bp=bp, policy=name, **met))
             if bp == COST:

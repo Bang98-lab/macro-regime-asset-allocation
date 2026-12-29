@@ -27,7 +27,7 @@ def ratio(start, end, key):
     return float(end[key]) / float(start[key])
 
 
-def check_loss(rows):
+def check_loss(rows, *, cutoff=None):
     ends = {}
     for row in rows:
         # ISO weeks and W-FRI align on the US weekday session grid.
@@ -35,7 +35,8 @@ def check_loss(rows):
     dates = list(ends.values())
     pairs = list(zip(dates, dates[1:]))
     returns = [ratio(a, b, "ACWI") - 1 for a, b in pairs]
-    cutoff = quantiles(returns, n=10, method="inclusive")[0]
+    if cutoff is None:
+        cutoff = quantiles(returns, n=10, method="inclusive")[0]
     losses = []
     for (a, b), r in zip(pairs, returns):
         if r >= 0 or r > cutoff or not a["krw_per_usd"] or not b["krw_per_usd"]:

@@ -4,7 +4,7 @@
 
 국채와 달러의 기여를 분해하고 방어자산의 효과를 비교한 뒤, 주식 비중을 복원하는 다섯 정책을 검토한다. 현재 연구 문서는 `pension/`에 모았다. 이 폴더의 01~09번 파일은 앞서 진행한 연구의 기록이다.
 
-[개발 분석 재현](pension/06_Reproduction.md) · [현재 가설](pension/03_Pension_Hypotheses.md) · [분석 계획 v1.0](pension/05_Analysis_Plan.md) · [리밸런싱 설계](pension/04_3_Rebalancing.md) · [실행 안내](pension/04_Reproduction.md) · [프로젝트 첫 화면](../README.md)
+[표본 외 검증 보고서](pension/07_Holdout.md) · [분석 재현](pension/07_Reproduction.md) · [개발 분석 재현](pension/06_Reproduction.md) · [현재 가설](pension/03_Pension_Hypotheses.md) · [분석 계획 v1.0](pension/05_Analysis_Plan.md) · [리밸런싱 설계](pension/04_3_Rebalancing.md) · [실행 안내](pension/04_Reproduction.md) · [프로젝트 첫 화면](../README.md)
 
 ## 연구 질문이 바뀐 과정
 

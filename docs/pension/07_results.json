@@ -1,0 +1,197 @@
+{
+  "sample": "holdout",
+  "calibration_sha256": "251f91a817fcfe1800158d75b530866e690fb1b42293dc60189a5d526b160695",
+  "prices_sha256": "5c385c39f333da1a2f60a949f47e60f97f57646d4b98fcfecde832afae06a010",
+  "fx_sha256": "3336650514e6a7d6c4799c07a14bc3f5990100d9e652616f32241a6e0a370eb8",
+  "start": "2017-12-29",
+  "end": "2025-12-31",
+  "coverage": {
+    "weekly": 417,
+    "weekly_fx": 407,
+    "monthly": 96,
+    "monthly_fx": 94,
+    "normal": 368,
+    "stress_missing": 0,
+    "missing_stress_usd_pct": null
+  },
+  "rq1": {
+    "bond_pp": 0.20989533617127243,
+    "fx_pp": 0.9899008561861516,
+    "interaction_pp": -0.0004778031334741488,
+    "total_pp": 1.1993183892239487,
+    "difference_pp": 0.7800055200148792,
+    "interval_pp": [
+      0.12990483846464898,
+      1.4301062015651091
+    ],
+    "both_down": 0,
+    "bond_down_fx_up": 16,
+    "bond_up_fx_down": 4,
+    "both_up": 18,
+    "zeros": 1
+  },
+  "rq2": {
+    "status": "estimated",
+    "stress_total": 39,
+    "usable": 39,
+    "episodes": 26,
+    "zeros": 3,
+    "mean_bp": 1.6937231360339517,
+    "interval_bp": [
+      -4.727670139783209,
+      8.115116411851114
+    ],
+    "p": 0.5798,
+    "valid": 9999,
+    "se_bp": 2.881679723692635,
+    "material": false,
+    "largest_event_weeks": 4,
+    "without_event_range_bp": [
+      0.9454920106486789,
+      3.9349148524298356
+    ],
+    "lower_loss": 20,
+    "higher_loss": 16,
+    "loss_ief_bp": 177.8430196849167,
+    "loss_bill_bp": 179.53674282095065
+  },
+  "comparisons": {
+    "IEF": {
+      "weight": 0.15,
+      "corr": 0.08732345883115432,
+      "volatility_delta_bp": -1.0851407950392307,
+      "joint_losses": 7,
+      "mean_bp": 1.6937231360339517,
+      "per_invested_bp": 11.291487573559678
+    },
+    "GLD": {
+      "weight": 0.1,
+      "corr": 0.10455671556898581,
+      "volatility_delta_bp": -1.1326096932118972,
+      "joint_losses": 16,
+      "mean_bp": -5.666458619545621,
+      "per_invested_bp": -56.6645861954562
+    },
+    "AGG": {
+      "weight": 0.1,
+      "corr": 0.23061436947419636,
+      "volatility_delta_bp": -1.8302199590174497,
+      "joint_losses": 7,
+      "mean_bp": -2.629712991571472,
+      "per_invested_bp": -26.29712991571472
+    }
+  },
+  "sensitivity": {
+    "definitions": {
+      "usd_week_10": {
+        "total": 417,
+        "valid_fx": 407,
+        "stress": 39,
+        "missing_stress": 0,
+        "used": 39,
+        "mean_bp": 1.6937231360339517
+      },
+      "usd_week_05": {
+        "total": 417,
+        "valid_fx": 407,
+        "stress": 12,
+        "missing_stress": 0,
+        "used": 12,
+        "mean_bp": 0.03295666299748016
+      },
+      "usd_week_15": {
+        "total": 417,
+        "valid_fx": 407,
+        "stress": 61,
+        "missing_stress": 0,
+        "used": 61,
+        "mean_bp": 1.74275058598211
+      },
+      "krw_week_10": {
+        "total": 417,
+        "valid_fx": 407,
+        "stress": 29,
+        "missing_stress": 0,
+        "used": 29,
+        "mean_bp": 4.846804911284661
+      },
+      "usd_month_10": {
+        "total": 96,
+        "valid_fx": 94,
+        "stress": 8,
+        "missing_stress": 0,
+        "used": 8,
+        "mean_bp": 4.152494512595201
+      },
+      "common_week_10": {
+        "total": 417,
+        "valid_fx": 417,
+        "stress": 40,
+        "missing_stress": 0,
+        "used": 40,
+        "mean_bp": 0.8851885906496868
+      }
+    },
+    "block_weeks": {
+      "4": {
+        "status": "estimated",
+        "interval_bp": [
+          -4.369673722661735,
+          7.757119994729639
+        ],
+        "p": 0.5668
+      },
+      "13": {
+        "status": "estimated",
+        "interval_bp": [
+          -5.383977103362821,
+          8.771423375430725
+        ],
+        "p": 0.602
+      }
+    }
+  },
+  "rq3": {
+    "cost_bp": 5,
+    "scenarios": 20,
+    "path_draws": 1999,
+    "intervals": {
+      "status": "secondary",
+      "valid": 1999,
+      "es_delta": {
+        "estimate": -5.942868968807774e-05,
+        "interval": [
+          -0.0020949694744377694,
+          0.0003804959705474418
+        ]
+      },
+      "growth_delta": {
+        "estimate": -0.0007799544514139889,
+        "interval": [
+          -0.0028102917285437678,
+          0.0038114727613420365
+        ]
+      }
+    },
+    "screen": {
+      "status": "secondary",
+      "band_es_lower": false,
+      "partial_checks": {
+        "growth_margin": false,
+        "turnover_lower": true,
+        "es_budget": true,
+        "weight_budget": true
+      },
+      "partial_candidate": false
+    }
+  },
+  "exploratory": {
+    "positive_ief_krw": 32,
+    "positive_ief_krw_but_larger_account_loss": 9,
+    "negative_ief_usd": 16,
+    "negative_usd_positive_krw": 9,
+    "larger_loss_despite_reversal": 8,
+    "smaller_loss_mean_bp": 15.686885801420113,
+    "larger_loss_mean_bp": -15.480157107692378
+  }
+}
