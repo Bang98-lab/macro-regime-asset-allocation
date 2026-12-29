@@ -2,7 +2,7 @@
 
 [처음 설치하기](../../README.md) · [데이터 명세서](../../data/README.md) · [점검 보고서](04_Pension_Data_Audit.md) · [기준 JSON](04_coverage.json)
 
-이 단계의 목표는 한국 연기금 해외자산 계정의 원화 손익을 비교할 수 있는 날짜를 확인하고, 같은 날의 ETF 가격과 환율을 결합하는 일이다. 수익률·급락일·투자 비중·전략 성과은 이 단계에서 산출하지 않는다.
+이 단계의 목표는 한국 연기금 해외자산 계정의 원화 손익을 비교할 수 있는 날짜를 확인하고, 같은 날의 ETF 가격과 환율을 결합하는 일이다. 수익률·급락일·투자 비중·전략 성과는 이 단계에서 산출하지 않는다.
 
 RQ1·2는 [공통일 자료](04_2_Inputs.md), RQ3은 [전체 거래일과 다음 종가 일정](04_3_Rebalancing.md)을 사용한다. 동일한 download 폴더에서 두 형식을 생성한다.
 
@@ -20,9 +20,32 @@ python pension_data.py demo
 
 구간 수를 검산하려면 [평가일 CSV](../../data/processed/endpoints.csv)에서 frequency가 weekly인 행만 선택한다. exact_pair가 True인 행은 496개, common_pair가 True인 행은 508개다. monthly로 바꾸면 각각 115개와 117개다. 이 숫자는 자산 성과나 급락 발생 횟수를 뜻하지 않는다.
 
-## 2. 목적에 맞는 경로 하나 선택하기
+## 2. 실제 가격으로 세 질문의 입력 만들기
 
-다음 명령은 각각 독립적으로 실행할 수 있다. 실제 가격이 없는 환경에서는 위 두 명령만으로 공개 자료를 점검할 수 있다.
+### 처음 받는 경우
+
+시세 제공처의 이용 조건과 권한을 확인한 뒤 `python pension_data.py inputs`를 한 번 실행한다. `OK download`에는 원본 폴더의 panel.csv 경로가, `OK inputs`에는 질문 1·2의 입력 폴더가 표시된다. 질문 3에는 **원본 폴더**가 필요하다.
+
+### 보유 자료 재사용
+
+아래 두 명령의 폴더명은 한 실행본의 예시다. 자신의 `download-` 폴더명으로 바꾼다. 처음 받는 절차에서 `OK inputs`까지 확인했다면 두 번째 명령만 실행한다.
+
+```bash
+python pension_data.py inputs data/local/step04/download-4427c2b3f67e
+python pension_data.py rebalance data/local/step04/download-4427c2b3f67e
+```
+
+| 폴더 | 파일 | 검증 기준 |
+|---|---|---|
+| download-… | prices.csv, panel.csv, manifest.json | 세 파일이 한 번의 다운로드에서 생성됨 |
+| inputs-… | daily.csv, weekly_pairs.csv, monthly_pairs.csv, checks.json | 2,435일·496주·115개월 |
+| rebalance-… | sessions.csv, review_calendar.csv, checks.json | 미국 거래일 2,458일, 월말 점검 116회, 그중 분기말 38회 |
+
+두 결과 폴더의 식별자 12자와 checks.json의 source_manifest가 일치하는지 확인한다. 이 작업은 자료 준비까지만 수행한다.
+
+### 별도 점검이 필요한 경우
+
+아래 명령은 선택 사항이다. `build`는 보유 CSV를 결합하는 기능이며 `inputs`와 `rebalance`에 필요한 다운로드 폴더를 만들지 않는다. 실제 가격이 없는 환경에서는 위 두 명령만으로 공개 자료를 점검할 수 있다.
 
 | 목적 | 명령 | 네트워크 | 입력 또는 결과 |
 |---|---|---|---|
@@ -78,7 +101,7 @@ python -m pip check
 python -m unittest discover -s tests -v
 ```
 
-의존성 충돌이 없고 테스트 마지막 줄이 `OK`여야 한다. 테스트는 온라인 호출을 모의 처리한다. 2026-12-29 기준 Python 3.12 환경에서 53개 테스트를 통과했다. 온라인 연결 상태는 별도로 확인한다.
+의존성 충돌이 없고 테스트 요약이 `OK`여야 한다. 테스트는 온라인 호출을 모의 처리한다. 2026-12-29 기준 Python 3.12 환경에서 62개 테스트를 통과했다. 온라인 연결 상태는 별도로 확인한다.
 
 - **재실행**　동일한 출력이 존재하면 내용을 대조한 뒤 그대로 둔다. 파일이 사라졌거나 수정됐다면 내용을 확인하고 그 실행 폴더를 다른 이름으로 백업한 후 다시 실행한다.
 - **경로 구분**　개인별 실제 시세와 파생 파일은 `data/local/`에만 보관한다. Git 상태에 해당 파일이 포함되지 않아야 한다. 예전 연구의 `market_data.py`나 `krw_study.py`를 이 단계에서 실행하지 않는다.
@@ -91,6 +114,7 @@ python -m unittest discover -s tests -v
 | py 또는 python3.12를 찾을 수 없음 | Python 3.12 설치와 실행 경로를 확인하고 터미널을 다시 연다. Windows에서 python이 3.12라면 `python -m venv .venv`도 가능하다. |
 | No module named 또는 테스트 0개 | README와 tests가 있는 폴더인지 확인한다. 설치와 실행에 같은 가상환경의 파이썬을 사용한다. |
 | Changed snapshot 또는 Rebuilt data differ | Git 변경 내역과 CSV 줄바꿈을 확인한다. 원본을 엑셀로 다시 저장하면 자릿수와 날짜가 달라질 수 있다. 수정본은 따로 두고 새 복제본에서 verify를 실행한다. |
+| Expected a real ETF download directory 또는 manifest.json 없음 | inputs-, build-, demo 폴더 대신 원본 download- 폴더를 지정한다. |
 | ETF download failed 또는 요청 제한 | 원자료 접속 상태와 사용 권한을 확인한다. 합성 예제는 demo, 보유 파일은 build를 쓴다. |
 | ETF dates or prices incomplete | 휴장일, 누락 종목, 결측과 시작·종료 경계를 확인한다. 가격을 임의로 채우지 않는다. |
 | Unexpected columns 또는 First column must be Date | 첫 열과 다섯 종목 헤더, CSV 구분자와 중복 열을 확인한다. |

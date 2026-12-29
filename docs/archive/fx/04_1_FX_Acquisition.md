@@ -1,10 +1,10 @@
 # 4-1. 원·달러 선물환 자료 확보 계획
 
-**이전 설계 기록**　2026-12-29에 RQ3을 [리밸런싱 정책 비교](04_3_Rebalancing.md)로 변경했다. 아래 요청은 현재 실행 절차에 포함하지 않는다.
+**이전 설계 기록**　2026-12-29에 RQ3을 [리밸런싱 정책 비교](../../pension/04_3_Rebalancing.md)로 변경했다. 아래 요청은 현재 실행 절차에 포함하지 않는다.
 
 연기금이 보유한 달러를 한 달 뒤 원화로 팔기로 계약할 때 받을 수 있었던 가격과 비용을 확인한다. 현재 확보한 현물환율은 원화 평가에 쓴다. 이 표본으로 당시 선물환 계약을 체결한 가격까지 알 수는 없다.
 
-[월별 자료 요청 범위](04_FX_Request.csv) · [4단계 점검 보고서](04_Pension_Data_Audit.md) · [3단계 정책 가설](03_Pension_Hypotheses.md) · [데이터 명세](../../data/README.md)
+[월별 자료 요청 범위](04_FX_Request.csv) · [4단계 점검 보고서](04_Pension_Data_Audit.pdf) · [3단계 정책 가설](03_Pension_Hypotheses.pdf) · [데이터 명세](../../../data/README.md)
 
 ## 1. 먼저 세 달의 표본을 요청한다
 
@@ -60,7 +60,7 @@
 
 ## 월별 요청표 읽는 법
 
-[04_FX_Request.csv](04_FX_Request.csv)는 [기존 평가일 표](../../data/processed/endpoints.csv)에서 frequency가 monthly인 행을 월 순으로 가져온 요청 목록이다. 어떤 행도 선물환 호가를 확보했다는 뜻은 아니다.
+[04_FX_Request.csv](04_FX_Request.csv)는 [기존 평가일 표](../../../data/processed/endpoints.csv)에서 frequency가 monthly인 행을 월 순으로 가져온 요청 목록이다. 어떤 행도 선물환 호가를 확보했다는 뜻은 아니다.
 
 - month는 대상 월이다. us_reference와 last_common은 미국 거래일과 현물환 공통일을 대조하는 참고 열이다. 서울 선물환 거래일이나 결제일로 확정하지 않는다.
 - request_open은 당월 신규 매도 호가, request_end는 이전 계약의 평가·결제 자료가 필요한지를 표시한다. 118개 월말 중 첫 달은 시작, 마지막 달은 종료 용도다. 따라서 요청할 신규 계약 후보와 종료 후보는 각각 117개다. 이는 달력상 필요량이며 분석에 사용 가능한 구간 수와 다르다.

@@ -1,0 +1,71 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1080 404" width="1080" height="404" role="img" aria-labelledby="title desc">
+<title id="title">월말 주식 비중별 주문 규칙</title>
+<desc id="desc">허용범위와 부분 복원은 주식 55~65%, 비대칭은 55~63%에서 주문하지 않는다. 범위 밖에서 부분 복원은 목표 60%까지의 차이를 절반만 줄인다. 나머지는 60%로 복원한다.</desc>
+<rect width="1080" height="404" rx="14" fill="#f6f8fb"/>
+<g font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif" fill="#132f49">
+<text x="29" y="39" fill="#132f49" font-size="24" font-weight="700" text-anchor="start">월말에 확인한 주식 비중과 다음 거래일의 주문 목표</text>
+<text x="1050" y="38" fill="#456077" font-size="17" font-weight="400" text-anchor="end">규칙 예시  ·  단위 %</text>
+<rect x="18" y="64" width="341" height="287" rx="10" fill="white" stroke="#d7e2ed"/>
+<text x="39" y="97" fill="#132f49" font-size="21" font-weight="700" text-anchor="start">허용범위</text>
+<text x="39" y="124" fill="#40596f" font-size="16" font-weight="400" text-anchor="start">범위를 벗어나면 60%로 복원</text>
+<rect x="132.5" y="149" width="125.0" height="153" fill="#e5edf4"/>
+<path d="M70.0 287H320.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="57" y="292" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">55</text>
+<path d="M70.0 232H320.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="57" y="237" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">60</text>
+<path d="M70.0 177H320.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="57" y="182" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">65</text>
+<text x="70.0" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">50</text>
+<text x="132.5" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">55</text>
+<text x="257.5" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">65</text>
+<text x="320.0" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">70</text>
+<path d="M70.0 149V302H320.0" fill="none" stroke="#8aa1b3"/>
+<text x="195.0" y="220" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">주문 없음</text>
+<path d="M70.0 232L132.5 232" stroke="#007865" stroke-width="4"/><circle cx="132.5" cy="232" r="4.5" fill="white" stroke="#007865" stroke-width="2.6"/>
+<text x="101.25" y="212" fill="#007865" font-size="16" font-weight="700" text-anchor="middle">매수</text>
+<path d="M320.0 232L257.5 232" stroke="#a44524" stroke-width="4"/><circle cx="257.5" cy="232" r="4.5" fill="white" stroke="#a44524" stroke-width="2.6"/>
+<text x="288.75" y="212" fill="#a44524" font-size="16" font-weight="700" text-anchor="middle">매도</text>
+<rect x="369" y="64" width="341" height="287" rx="10" fill="white" stroke="#d7e2ed"/>
+<text x="390" y="97" fill="#132f49" font-size="21" font-weight="700" text-anchor="start">부분 복원</text>
+<text x="390" y="124" fill="#40596f" font-size="16" font-weight="400" text-anchor="start">60%와의 차이를 절반만 조정</text>
+<rect x="483.5" y="149" width="125.0" height="153" fill="#e5edf4"/>
+<path d="M421.0 287H671.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="408" y="292" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">55</text>
+<path d="M421.0 232H671.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="408" y="237" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">60</text>
+<path d="M421.0 177H671.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="408" y="182" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">65</text>
+<text x="421.0" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">50</text>
+<text x="483.5" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">55</text>
+<text x="608.5" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">65</text>
+<text x="671.0" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">70</text>
+<path d="M421.0 149V302H671.0" fill="none" stroke="#8aa1b3"/>
+<text x="546.0" y="220" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">주문 없음</text>
+<path d="M421.0 287.0L483.5 259.5" stroke="#007865" stroke-width="4"/><circle cx="483.5" cy="259.5" r="4.5" fill="white" stroke="#007865" stroke-width="2.6"/>
+<text x="452.25" y="212" fill="#007865" font-size="16" font-weight="700" text-anchor="middle">매수</text>
+<path d="M671.0 177.0L608.5 204.5" stroke="#a44524" stroke-width="4"/><circle cx="608.5" cy="204.5" r="4.5" fill="white" stroke="#a44524" stroke-width="2.6"/>
+<text x="639.75" y="170" fill="#a44524" font-size="16" font-weight="700" text-anchor="middle">매도</text>
+<rect x="720" y="64" width="341" height="287" rx="10" fill="white" stroke="#d7e2ed"/>
+<text x="741" y="97" fill="#132f49" font-size="21" font-weight="700" text-anchor="start">비대칭</text>
+<text x="741" y="124" fill="#40596f" font-size="16" font-weight="400" text-anchor="start">상한을 63%로 낮춰 초과 시 매도</text>
+<rect x="834.5" y="149" width="100.0" height="153" fill="#e5edf4"/>
+<path d="M772.0 287H1022.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="759" y="292" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">55</text>
+<path d="M772.0 232H1022.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="759" y="237" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">60</text>
+<path d="M772.0 177H1022.0" stroke="#c7d6e1" stroke-dasharray="4 4"/>
+<text x="759" y="182" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">65</text>
+<text x="772.0" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">50</text>
+<text x="834.5" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">55</text>
+<text x="934.5" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">63</text>
+<text x="1022.0" y="326" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">70</text>
+<path d="M772.0 149V302H1022.0" fill="none" stroke="#8aa1b3"/>
+<text x="884.5" y="220" fill="#40596f" font-size="16" font-weight="700" text-anchor="middle">주문 없음</text>
+<path d="M772.0 232L834.5 232" stroke="#007865" stroke-width="4"/><circle cx="834.5" cy="232" r="4.5" fill="white" stroke="#007865" stroke-width="2.6"/>
+<text x="803.25" y="212" fill="#007865" font-size="16" font-weight="700" text-anchor="middle">매수</text>
+<path d="M1022.0 232L934.5 232" stroke="#a44524" stroke-width="4"/><circle cx="934.5" cy="232" r="4.5" fill="white" stroke="#a44524" stroke-width="2.6"/>
+<text x="978.25" y="212" fill="#a44524" font-size="16" font-weight="700" text-anchor="middle">매도</text>
+<text x="31" y="385" fill="#132f49" font-size="17" font-weight="700" text-anchor="start">가로축  월말 주식 비중</text>
+<text x="320" y="385" fill="#132f49" font-size="17" font-weight="700" text-anchor="start">세로축  주문 목표 비중</text>
+<text x="1050" y="385" fill="#40596f" font-size="16" font-weight="400" text-anchor="end">경계값에서는 주문하지 않습니다.</text>
+</g></svg>
