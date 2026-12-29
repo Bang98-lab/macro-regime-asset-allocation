@@ -93,4 +93,4 @@ CSV는 UTF-8이며 구분자는 쉼표, 소수점은 마침표다. 날짜는 `YY
 
 ## 개발 분석 출력
 
-실제 시세로 만든 급락 경계와 검정 결과, 정책별 성과표, 일별 장부는 모두 `data/local/step06/`에 생성된다. [결과 파일 설명](../docs/pension/06_Reproduction.md)을 참고한다.
+실제 시세로 만든 급락 경계와 검정 결과, 정책별 성과표, 일별 장부는 모두 `data/local/step06/`에 생성된다. [결과 파일 설명](../docs/pension/06_Reproduction.md)을 참고한다. [보고서](../docs/pension/06_Development.md)와 [집계 결과](../docs/pension/06_results.json)는 공개하며, ETF 가격과 날짜별 수익률은 제외한다.

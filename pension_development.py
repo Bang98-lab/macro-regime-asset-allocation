@@ -287,6 +287,7 @@ def run(folder, *, alternate=False, check=False):
     if check:
         require(dest.is_dir(), "Run the command once without --check to create a local reference")
         check_local(dest, calibration, result, policies)
+        check_local(DOC, calibration, result, policies)
     data.save_local(dest, files)
     print(f"OK {source['sample']} | weekly={len(w)} | usable={result['rq2']['usable']} | "
           f"policies={len(policies)} | {dest.as_posix()}")

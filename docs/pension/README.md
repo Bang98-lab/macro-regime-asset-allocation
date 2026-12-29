@@ -13,7 +13,7 @@
 | 4-2 | [국채와 달러 비교용 자료](04_2_Inputs.md) | 예정 평가일이 연속된 주간·월간 구간 |
 | 4-3 | [리밸런싱 설계와 입력](04_3_Rebalancing.md) | 보유량 이월, 월말 판단과 다음 종가 매매, 다섯 정책과 거래비용 |
 | 5 | [분석 계획 v1.0](05_Analysis_Plan.md) | 주 검정, 표본 외 검증, 정책별 허용폭과 합성 자료 검정력 점검 |
-| 6 | [개발 분석 재현](06_Reproduction.md) | 원화 손실 검정, 비용별 정책 비교, 별도 구현으로 교차 검산 |
+| 6 | [개발 결과](06_Development.md) · [재현](06_Reproduction.md) | 원화 손실 검정, 비용별 정책 비교, 별도 구현으로 교차 검산 |
 
 4-1은 [기존 선물환 자료 조사](../archive/fx/README.md)로 보관했다. 환헤지율은 현재 검정 대상에서 제외했다.
 
@@ -29,4 +29,4 @@
 
 [공통 설정](05_protocol.json) · [합성 실험 결과](05_power.json) · [검증 목록](05_freeze.json) · [테스트](../../tests/test_pension_protocol.py)
 
-[개발 구간 분석](../../pension_development.py)과 [독립 계산](../../pension_crosscheck.py)은 실제 시세와 계산 결과를 로컬에서만 사용한다. 2018~2025년은 후속 검증용으로 분리했다.
+[개발 구간 분석](../../pension_development.py)과 [독립 계산](../../pension_crosscheck.py)에서 실제 시세와 날짜별 장부는 로컬에만 둔다. [개발 경계](06_calibration.json)와 [집계 통계](06_results.json)는 재현용으로 공개한다.

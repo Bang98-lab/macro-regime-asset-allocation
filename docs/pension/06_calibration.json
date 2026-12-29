@@ -1,0 +1,45 @@
+{
+  "sample": "development",
+  "protocol": "1.0",
+  "plan_commit": "38f1ed39dd9a1c30399421a577bb7a0b20976d67",
+  "prices_sha256": "4427c2b3f67e4d396540260be4df6b5b31fc29e4bb2eccf995f285c462477754",
+  "sessions_sha256": "d07276edcf1916b1e9d5b4b80b848af27ea781662f66020196e6bae4f31e6e67",
+  "fx_sha256": {
+    "early_fx": "0a36933f918a88bdf3c8a330f4b9dd7a68a4467f5c62cbc28f07e73d293c4907",
+    "late_fx": "089f55aad075456871a62739dce6871b988199c72a1847f71ff6c8f9287a8131"
+  },
+  "start": "2008-03-31",
+  "end": "2017-12-29",
+  "method": "linear",
+  "units": "simple_return",
+  "windows": {
+    "usd_week": {
+      "n": 508,
+      "first_start": "2008-04-04",
+      "last_end": "2017-12-29"
+    },
+    "krw_week": {
+      "n": 496,
+      "first_start": "2008-04-04",
+      "last_end": "2017-12-29"
+    },
+    "usd_month": {
+      "n": 117,
+      "first_start": "2008-03-31",
+      "last_end": "2017-12-29"
+    },
+    "common_week": {
+      "n": 508,
+      "first_start": "2008-04-04",
+      "last_end": "2017-12-29"
+    }
+  },
+  "cutoffs": {
+    "usd_week_10": -0.025593763874758035,
+    "usd_week_05": -0.0430031217557761,
+    "usd_week_15": -0.019517921289363388,
+    "krw_week_10": -0.023653037109498287,
+    "usd_month_10": -0.052991440232872764,
+    "common_week_10": -0.025369606503841634
+  }
+}
