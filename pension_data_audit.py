@@ -1,0 +1,121 @@
+"""Step 4. Check development inputs and endpoints only. Never compute returns."""
+import argparse
+import hashlib
+import json
+from pathlib import Path
+
+import exchange_calendars as xc
+import numpy as np
+import pandas as pd
+
+import market_data
+
+ASSETS = market_data.ASSETS
+START, SPLIT, EARLY_END, END = "2008-03-31", "2009-12-01", "2009-12-31", "2017-12-31"
+
+
+def read_quotes(path, columns, first, last):
+    frame = pd.read_csv(path, index_col=0, na_values=[".", ""], keep_default_na=False)
+    if set(frame.columns) != set(columns):
+        raise ValueError(f"Unexpected columns in {path.name}")
+    frame.index = pd.to_datetime(frame.index, format="%Y-%m-%d", errors="raise")
+    dates = frame.index
+    if dates.hasnans or dates.has_duplicates or not dates.is_monotonic_increasing:
+        raise ValueError(f"Invalid, duplicate or unsorted dates in {path.name}")
+    if dates.empty or dates.min() < pd.Timestamp(first) or dates.max() > pd.Timestamp(last):
+        raise ValueError(f"Outside development window in {path.name}")
+    return frame.loc[START:, columns].astype(float)
+
+
+def validate(prices, fx, sessions):
+    if not prices.index.equals(sessions) or not np.isfinite(prices.values).all():
+        raise ValueError("ETF dates or prices incomplete")
+    if (prices <= 0).any().any():
+        raise ValueError("Non-positive ETF price")
+    spot = fx.dropna()
+    if spot.empty or not np.isfinite(spot).all() or (spot <= 0).any():
+        raise ValueError("Invalid USD/KRW observations")
+
+
+def overlap(left, right):
+    # Compare prices at matched timestamps only. Never splice two price levels.
+    a, b = left.loc[SPLIT:EARLY_END], right.loc[SPLIT:EARLY_END]
+    if a.empty or not a.index.equals(b.index) or not a.isna().equals(b.isna()):
+        raise ValueError("Inconsistent December 2009 overlap")
+    if a.count().min() == 0:
+        raise ValueError("No comparable December observations")
+    delta = ((a - b).abs() / b).max() * 1_000_000
+    return {"rows": len(a), "comparable": a.count().to_dict(),
+            "max_relative_gap_ppm": delta.round(6).to_dict()}
+
+
+def endpoints(sessions, observed, freq):
+    # W-FRI includes holiday-shortened weeks. Never bridge a missing endpoint.
+    labels = sessions.to_period(freq)
+    grid = pd.period_range(labels[0], labels[-1], freq=freq)
+    last = sessions.to_series().groupby(labels).last().reindex(grid)
+    common = sessions[sessions.isin(observed)]
+    aligned = common.to_series().groupby(common.to_period(freq)).last().reindex(grid)
+    good = last.isin(observed) & last.notna()
+    missing = last[~good]
+    common_good = aligned.notna()
+    return {
+        "scheduled": len(grid), "exact_date": int(good.sum()),
+        "consecutive_pairs": int((good & good.shift(fill_value=False)).sum()),
+        "within_period_common": int(common_good.sum()),
+        "common_pairs": int((common_good & common_good.shift(fill_value=False)).sum()),
+        "exceptions": [
+            {"period": str(label),
+             "scheduled": None if pd.isna(end) else str(end.date()),
+             "last_common": None if pd.isna(aligned[label]) else str(aligned[label].date())}
+            for label, end in missing.items()
+        ],
+    }
+
+
+def audit(early, late):
+    paths = {"early_etf": early / "etf.csv", "early_fx": early / "fx.csv",
+             "late_etf": late / "prices.csv", "late_fx": late / "fx.csv"}
+    sessions = xc.get_calendar("XNYS", start=START, end=END).sessions
+    prices, rates = [], []
+    for key, first, last in (("early", "2008-03-01", EARLY_END), ("late", SPLIT, END)):
+        p = read_quotes(paths[key + "_etf"], ASSETS, first, last)
+        f = read_quotes(paths[key + "_fx"], ["DEXKOUS"], first, last)
+        validate(p, f.DEXKOUS, sessions[(sessions >= first) & (sessions <= last)])
+        prices.append(p)
+        rates.append(f)
+    etf_check, fx_check = overlap(*prices), overlap(*rates)
+    # Union of dates is safe only after both overlapping missingness masks agree.
+    observed = rates[0].dropna().index.union(rates[1].dropna().index)
+    return {
+        "window": [START, END], "calendar": "XNYS",
+        "sha256": {k: hashlib.sha256(p.read_bytes()).hexdigest() for k, p in paths.items()},
+        "sessions": len(sessions), "same_date_fx": len(sessions.intersection(observed)),
+        "overlap_etf": etf_check, "overlap_fx": fx_check,
+        "weekly": endpoints(sessions, observed, "W-FRI"),
+        "monthly": endpoints(sessions, observed, "M"),
+    }
+
+
+def prepare(early, late):
+    """Optional acquisition for a fresh checkout using existing download conventions."""
+    import design_audit
+
+    if early != design_audit.ROOT or late.exists():
+        raise ValueError("Use default early cache and a new late directory")
+    design_audit.early_market()  # reuses earlier files if present
+    prices, fx = market_data.download()
+    late.mkdir(parents=True, exist_ok=False)
+    prices.to_csv(late / "prices.csv")
+    fx.to_csv(late / "fx.csv")
+
+
+if __name__ == "__main__":
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("late", type=Path, help="Directory containing prices.csv and fx.csv")
+    parser.add_argument("--early", type=Path, default=Path("data/local/design"))
+    parser.add_argument("--prepare", action="store_true", help="Fetch missing development data")
+    args = parser.parse_args()
+    if args.prepare:
+        prepare(args.early, args.late)
+    print(json.dumps(audit(args.early, args.late), indent=2, allow_nan=False))

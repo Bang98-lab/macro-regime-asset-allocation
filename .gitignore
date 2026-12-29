@@ -221,3 +221,6 @@ __marimo__/
 
 # Streamlit
 .streamlit/secrets.toml
+
+# Market data snapshots, licensed quotes and locally generated outputs
+/data/local/

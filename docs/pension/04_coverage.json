@@ -1,0 +1,94 @@
+{
+  "window": [
+    "2008-03-31",
+    "2017-12-31"
+  ],
+  "calendar": "XNYS",
+  "sha256": {
+    "early_etf": "73c2668c10f84a2226d81102e793df2dcc81abc866d3e8c4a8a92c2ecaf6b130",
+    "early_fx": "0a36933f918a88bdf3c8a330f4b9dd7a68a4467f5c62cbc28f07e73d293c4907",
+    "late_etf": "16307acd7fafbc4c418d5c8fe8265f3a970d69e98308854ee09b7d6cfdd719ea",
+    "late_fx": "089f55aad075456871a62739dce6871b988199c72a1847f71ff6c8f9287a8131"
+  },
+  "sessions": 2458,
+  "same_date_fx": 2435,
+  "overlap_etf": {
+    "rows": 22,
+    "comparable": {
+      "ACWI": 22,
+      "AGG": 22,
+      "IEF": 22,
+      "GLD": 22,
+      "BIL": 22
+    },
+    "max_relative_gap_ppm": {
+      "ACWI": 0.567314,
+      "AGG": 1.619271,
+      "IEF": 1.299512,
+      "GLD": 0.0,
+      "BIL": 0.633229
+    }
+  },
+  "overlap_fx": {
+    "rows": 23,
+    "comparable": {
+      "DEXKOUS": 22
+    },
+    "max_relative_gap_ppm": {
+      "DEXKOUS": 0.0
+    }
+  },
+  "weekly": {
+    "scheduled": 509,
+    "exact_date": 503,
+    "consecutive_pairs": 496,
+    "within_period_common": 509,
+    "common_pairs": 508,
+    "exceptions": [
+      {
+        "period": "2010-12-25/2010-12-31",
+        "scheduled": "2010-12-31",
+        "last_common": "2010-12-30"
+      },
+      {
+        "period": "2011-11-05/2011-11-11",
+        "scheduled": "2011-11-11",
+        "last_common": "2011-11-10"
+      },
+      {
+        "period": "2014-12-20/2014-12-26",
+        "scheduled": "2014-12-26",
+        "last_common": "2014-12-24"
+      },
+      {
+        "period": "2016-11-05/2016-11-11",
+        "scheduled": "2016-11-11",
+        "last_common": "2016-11-10"
+      },
+      {
+        "period": "2017-01-14/2017-01-20",
+        "scheduled": "2017-01-20",
+        "last_common": "2017-01-19"
+      },
+      {
+        "period": "2017-11-04/2017-11-10",
+        "scheduled": "2017-11-10",
+        "last_common": "2017-11-09"
+      }
+    ]
+  },
+  "monthly": {
+    "scheduled": 118,
+    "exact_date": 117,
+    "consecutive_pairs": 115,
+    "within_period_common": 118,
+    "common_pairs": 117,
+    "exceptions": [
+      {
+        "period": "2010-12",
+        "scheduled": "2010-12-31",
+        "last_common": "2010-12-30"
+      }
+    ]
+  }
+}
