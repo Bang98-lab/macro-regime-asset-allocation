@@ -1,0 +1,4 @@
+# Checkout the data the same way on Windows, macOS and Linux.
+/data/raw/**/*.csv text eol=lf
+/data/processed/*.csv text eol=lf
+/data/examples/*.csv text eol=lf

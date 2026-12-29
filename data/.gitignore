@@ -1,1 +1,8 @@
 /local/
+# Only the reviewed snapshots, public derivations and synthetic example are public.
+*.csv
+!raw/early/fx.csv
+!raw/late/fx.csv
+!processed/fx_daily.csv
+!processed/endpoints.csv
+!examples/synthetic_etf.csv

@@ -1,10 +1,74 @@
 # 주식 급락기에 원화 손실을 줄인 건 미국 국채일까, 달러일까?
 
-가상의 국내 연기금 자산배분위원회가 미국 국채의 만기와 달러 환헤지 규모를 결정하는 상황을 연구한다. 분석 범위는 원화로 평가하는 해외 상장자산 계정이다.
+가상의 국내 연기금이 해외자산을 운용할 때 **달러를 같은 금액만큼 보유해도 미국 중기 국채가 단기 국채에 비해 원화 손실을 더 줄일까?** 같은 날짜에 다른 자산은 그대로 두고 미국 7~10년 국채 ETF(IEF)를 1~3개월 국채 ETF(BIL)로 교체해 비교한다.
 
-**달러를 같은 금액만큼 보유해도 미국 중기 국채가 단기 국채에 비해 손실을 더 줄일까?** 같은 날짜에 다른 자산은 그대로 두고 미국 7~10년 국채 ETF(IEF)를 1~3개월 국채 ETF(BIL)로 교체해 비교한다.
+**현재 4단계 · 데이터 재현까지 완료**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. 지금 재현할 수 있는 결과는 환율·거래일 점검과 ETF 가격 결합이다. 새 가설검정과 환헤지 비율 선정은 아직 진행하지 않았다.
 
-## 연구 설계
+[연구 문서](docs/pension/) · [데이터와 변수 설명](data/README.md) · [상세 실행 안내와 오류 해결](docs/pension/04_Reproduction.md) · [분석 입력 생성 코드](pension_data.py)
+
+## 처음 실행하는 순서
+
+Python 3.12를 사용한다. 첫 설치에는 인터넷이 필요하다. 이후 아래 예제는 회원가입, API 키, 별도 시세 파일 없이 동작한다. 기존 연구의 스크립트를 미리 실행할 필요는 없다.
+
+### 1. 저장소 받기
+
+Git이 있으면 터미널에서 아래 두 줄을 실행한다. Git이 없으면 [ZIP 다운로드](https://github.com/Bang98-lab/macro-regime-asset-allocation/archive/refs/heads/main.zip) 후 압축을 풀고 `README.md`와 `requirements.txt`가 같이 보이는 폴더에서 터미널을 연다. ZIP 사용자는 2번으로 넘어간다.
+
+```bash
+git clone https://github.com/Bang98-lab/macro-regime-asset-allocation.git
+cd macro-regime-asset-allocation
+```
+
+### 2. 내 운영체제에 맞는 블록 하나만 실행하기
+
+**Windows PowerShell** 에서는 다음 명령을 위에서부터 한 줄씩 실행한다. 별도로 가상환경을 활성화할 필요가 없다.
+
+```powershell
+py -3.12 -m venv .venv
+.\.venv\Scripts\python.exe -m pip install -r requirements.txt
+.\.venv\Scripts\python.exe pension_data.py verify
+.\.venv\Scripts\python.exe pension_data.py demo
+.\.venv\Scripts\python.exe -m unittest discover -s tests -v
+```
+
+**macOS 또는 Linux** 에서는 다음 명령을 실행한다.
+
+```bash
+python3.12 -m venv .venv
+.venv/bin/python -m pip install -r requirements.txt
+.venv/bin/python pension_data.py verify
+.venv/bin/python pension_data.py demo
+.venv/bin/python -m unittest discover -s tests -v
+```
+
+### 3. 성공 여부 확인하기
+
+```text
+OK verify | sessions=2458 | same_date_fx=2435 | weekly_pairs=496 | monthly_pairs=115
+OK demo | rows=2458 | synthetic_etf=True | data/local/step04/demo/panel.csv
+```
+
+테스트 마지막 줄에 `OK`가 뜨면 된다. 생성된 `data/local/step04/demo/panel.csv`를 열면 날짜별 ETF 5종목과 원·달러 환율을 한 줄에서 볼 수 있다. **데모의 ETF 가격은 합성값이고 환율은 실제 관측값이다.** 이 파일로 투자 성과를 해석하면 안 된다.
+
+### 4. 실제 ETF 가격이 필요할 때만 실행하기
+
+이용 권한이 있는 경우 아래 명령으로 2008년 3월 말~2017년 말의 ETF 수정종가를 새로 요청한다. 외부 제공처 상태에 따라 실패하거나 과거에 받은 값과 달라질 수 있다.
+
+Windows PowerShell
+
+```powershell
+.\.venv\Scripts\python.exe pension_data.py download
+```
+
+macOS 또는 Linux
+
+```bash
+.venv/bin/python pension_data.py download
+```
+
+성공하면 `OK download`와 새 결과 경로가 표시된다. 이미 가격 CSV가 있으면 [보유 파일로 실행하는 방법](docs/pension/04_Reproduction.md)을 이용한다. 원본 두 개의 정확한 일치를 확인하는 `archive`는 별도의 선택 절차다.
+
+## 연구 설계 · 2026.12.29
 
 | 순서 | 문서 | 결정할 내용 |
 |---|---|---|
@@ -13,7 +77,9 @@
 | 03 | [가설 명세서](docs/pension/03_Pension_Hypotheses.md) · [PDF](docs/pension/03_Pension_Hypotheses.pdf) | 주 가설, 손실액의 정의, 반대 결과와 기각 실패의 해석 |
 | 04 | [데이터 점검](docs/pension/04_Pension_Data_Audit.md) · [PDF](docs/pension/04_Pension_Data_Audit.pdf) | 거래일·환율 결측과 선물환 호가의 가용성 |
 
-**진행 상황 · 2026.12.29**　개발 자료의 날짜와 가격 품질을 점검했다. 새 가설은 기존 월간 결과를 본 뒤 작성했으며 검정은 아직 시행하지 않았다. 다음 단계는 급락 기준, 검정력, 평가 기간과 정책 판단 기준을 고정하는 일이다.
+**4단계 재현 자료**　[환율 원본](data/raw/) · [전처리 CSV](data/processed/) · [합성 ETF 예제](data/examples/synthetic_etf.csv) · [실행 안내](docs/pension/04_Reproduction.md)
+
+**다음 단계**　급락 기준, 검정력, 평가 기간과 정책 판단 기준을 고정한다.
 
 ## 세 질문을 어떻게 검증할까?
 
@@ -41,30 +107,7 @@
 
 각 구간에는 시작·종료 평가일이 모두 필요하다. 중간에 빠진 날짜를 건너뛰어 연결하지 않는다. **구간 수는 수익률을 계산할 수 있는 횟수다.** 이 중 몇 번이 급락에 해당하는지, 실제로 어느 국채가 유리했는지는 아직 검정하지 않았다.
 
-### 재현 방법
-
-Python 3.12에서 저장소 최상위 폴더를 기준으로 실행한다. 테스트는 가상 입력을 사용하며 네트워크 연결이 필요 없다.
-
-```bash
-python -m pip install -r requirements.txt
-python -m unittest discover -s tests -v
-```
-
-이미 내려받은 개발 자료를 점검할 때는 앞 기간의 `etf.csv`와 `fx.csv`를 `data/local/design`에 두고 뒤 기간의 `prices.csv`와 `fx.csv`가 있는 폴더를 인수로 준다. 아래는 공개한 검증 기록에 사용한 실행 폴더명이다.
-
-```bash
-python pension_data_audit.py data/local/20261224T130011Z
-```
-
-처음 복제한 환경에서는 아래 명령으로 개발 자료만 요청할 수 있다. 인터넷 연결과 원자료 제공처 접근이 필요하다. 앞 기간은 기존 캐시가 있으면 재사용하며 뒤 기간은 새 폴더에 쓴다. 재실행할 때는 `--prepare`를 뺀다.
-
-```bash
-python pension_data_audit.py data/local/pension_dev --prepare
-```
-
-점검 결과는 JSON으로 출력한다. 공개 저장소에는 원시 시세를 올리지 않는다. 다시 받으면 수정종가와 파일 해시가 바뀔 수 있다. 선물환 호가 수집, 손익 계산, 급락 구간 선정은 이 명령에 포함되지 않는다.
-
-## 기존 연구와 재현 방법
+## 이전 연구 기록
 
 [월간 예비분석 보고서](docs/09_krw_findings.md) · [당시 가설](docs/08_krw_design.md) · [분석 코드](krw_study.py) · [전체 실행 순서와 결과표](https://github.com/Bang98-lab/macro-regime-asset-allocation/blob/8d06c619c28ad1fb6d6482037267ebb8b2e04f6f/README.md)
 

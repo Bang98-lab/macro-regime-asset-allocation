@@ -15,7 +15,8 @@ START, SPLIT, EARLY_END, END = "2008-03-31", "2009-12-01", "2009-12-31", "2017-1
 
 
 def read_quotes(path, columns, first, last):
-    frame = pd.read_csv(path, index_col=0, na_values=[".", ""], keep_default_na=False)
+    frame = pd.read_csv(path, index_col=0, na_values=[".", ""], keep_default_na=False,
+                        float_precision="round_trip")
     if set(frame.columns) != set(columns):
         raise ValueError(f"Unexpected columns in {path.name}")
     frame.index = pd.to_datetime(frame.index, format="%Y-%m-%d", errors="raise")
@@ -49,7 +50,7 @@ def overlap(left, right):
             "max_relative_gap_ppm": delta.round(6).to_dict()}
 
 
-def endpoints(sessions, observed, freq):
+def endpoint_grid(sessions, observed, freq):
     # W-FRI includes holiday-shortened weeks. Never bridge a missing endpoint.
     labels = sessions.to_period(freq)
     grid = pd.period_range(labels[0], labels[-1], freq=freq)
@@ -57,13 +58,23 @@ def endpoints(sessions, observed, freq):
     common = sessions[sessions.isin(observed)]
     aligned = common.to_series().groupby(common.to_period(freq)).last().reindex(grid)
     good = last.isin(observed) & last.notna()
-    missing = last[~good]
     common_good = aligned.notna()
+    return pd.DataFrame({
+        "scheduled_date": last, "last_common_date": aligned, "has_fx": good,
+        "exact_pair": good & good.shift(fill_value=False),
+        "common_pair": common_good & common_good.shift(fill_value=False),
+    })
+
+
+def endpoints(sessions, observed, freq):
+    table = endpoint_grid(sessions, observed, freq)
+    last, aligned = table.scheduled_date, table.last_common_date
+    missing = last[~table.has_fx]
     return {
-        "scheduled": len(grid), "exact_date": int(good.sum()),
-        "consecutive_pairs": int((good & good.shift(fill_value=False)).sum()),
-        "within_period_common": int(common_good.sum()),
-        "common_pairs": int((common_good & common_good.shift(fill_value=False)).sum()),
+        "scheduled": len(table), "exact_date": int(table.has_fx.sum()),
+        "consecutive_pairs": int(table.exact_pair.sum()),
+        "within_period_common": int(aligned.notna().sum()),
+        "common_pairs": int(table.common_pair.sum()),
         "exceptions": [
             {"period": str(label),
              "scheduled": None if pd.isna(end) else str(end.date()),
@@ -76,6 +87,11 @@ def endpoints(sessions, observed, freq):
 def audit(early, late):
     paths = {"early_etf": early / "etf.csv", "early_fx": early / "fx.csv",
              "late_etf": late / "prices.csv", "late_fx": late / "fx.csv"}
+    return audit_files(paths)
+
+
+def audit_files(paths):
+    """Keep private price files separate from the two public FX snapshots."""
     sessions = xc.get_calendar("XNYS", start=START, end=END).sessions
     prices, rates = [], []
     for key, first, last in (("early", "2008-03-01", EARLY_END), ("late", SPLIT, END)):
