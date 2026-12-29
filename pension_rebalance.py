@@ -6,9 +6,11 @@ weights for the next session's close. Costs apply to both buys and sells.
 import numpy as np
 import pandas as pd
 
-ASSETS = ("ACWI", "AGG", "IEF", "GLD", "BIL")
-TARGET = (0.60, 0.10, 0.15, 0.10, 0.05)
-POLICIES = ("hold", "quarter", "band", "partial", "asymmetric")
+from pension_protocol import POLICY, SPEC
+
+ASSETS = tuple(SPEC["assets"])
+TARGET = tuple(SPEC["weights"])
+POLICIES = tuple(POLICY["policies"])
 
 
 def decision(policy, weights, quarter):
@@ -17,11 +19,13 @@ def decision(policy, weights, quarter):
         raise ValueError("Unknown policy")
     if policy == "hold" or (policy == "quarter" and not quarter):
         return None
-    high = 0.63 if policy == "asymmetric" else 0.65
-    if policy != "quarter" and 0.55 - 1e-12 <= weights[0] <= high + 1e-12:
+    high = POLICY["asymmetric_upper" if policy == "asymmetric" else "upper"]
+    if policy != "quarter" and POLICY["lower"] - 1e-12 <= weights[0] <= high + 1e-12:
         return None
     target = np.array(TARGET)
-    return (target + weights) / 2 if policy == "partial" else target
+    if policy == "partial":
+        return weights + POLICY["partial_fraction"] * (target - weights)
+    return target
 
 
 def allocate(values, target, rate):

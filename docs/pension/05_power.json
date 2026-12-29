@@ -1,0 +1,97 @@
+{
+  "version": "1.0",
+  "synthetic_only": true,
+  "weeks": 417,
+  "bootstrap_draws_per_path": 499,
+  "seed": 20261231,
+  "rows": [
+    {
+      "case": "reference",
+      "effect_bp": 0,
+      "paths": 1000,
+      "mean_weeks": 40.252,
+      "mean_events": 22.866,
+      "deferred": 3,
+      "rejected": 52,
+      "rate_all": 0.052,
+      "rate_tested": 0.0522
+    },
+    {
+      "case": "reference",
+      "effect_bp": 5,
+      "paths": 1000,
+      "mean_weeks": 40.252,
+      "mean_events": 22.866,
+      "deferred": 3,
+      "rejected": 249,
+      "rate_all": 0.249,
+      "rate_tested": 0.2497
+    },
+    {
+      "case": "reference",
+      "effect_bp": 10,
+      "paths": 1000,
+      "mean_weeks": 40.252,
+      "mean_events": 22.866,
+      "deferred": 3,
+      "rejected": 691,
+      "rate_all": 0.691,
+      "rate_tested": 0.6931
+    },
+    {
+      "case": "reference",
+      "effect_bp": 15,
+      "paths": 1000,
+      "mean_weeks": 40.252,
+      "mean_events": 22.866,
+      "deferred": 3,
+      "rejected": 934,
+      "rate_all": 0.934,
+      "rate_tested": 0.9368
+    },
+    {
+      "case": "concentrated",
+      "effect_bp": 0,
+      "paths": 1000,
+      "mean_weeks": 40.316,
+      "mean_events": 12.145,
+      "deferred": 188,
+      "rejected": 41,
+      "rate_all": 0.041,
+      "rate_tested": 0.0505
+    },
+    {
+      "case": "concentrated",
+      "effect_bp": 5,
+      "paths": 1000,
+      "mean_weeks": 40.316,
+      "mean_events": 12.145,
+      "deferred": 188,
+      "rejected": 184,
+      "rate_all": 0.184,
+      "rate_tested": 0.2266
+    },
+    {
+      "case": "concentrated",
+      "effect_bp": 10,
+      "paths": 1000,
+      "mean_weeks": 40.316,
+      "mean_events": 12.145,
+      "deferred": 188,
+      "rejected": 551,
+      "rate_all": 0.551,
+      "rate_tested": 0.6786
+    },
+    {
+      "case": "concentrated",
+      "effect_bp": 15,
+      "paths": 1000,
+      "mean_weeks": 40.316,
+      "mean_events": 12.145,
+      "deferred": 188,
+      "rejected": 748,
+      "rate_all": 0.748,
+      "rate_tested": 0.9212
+    }
+  ]
+}

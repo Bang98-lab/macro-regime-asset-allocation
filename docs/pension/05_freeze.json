@@ -1,0 +1,18 @@
+{
+  "version": "1.0",
+  "sha256_lf": {
+    "pension_rebalance.py": "f25477800aa2e9058479e59c1f08bfb100a4aebbab77dea38ba3daeeefbd461e",
+    "pension_protocol.py": "3d3f782b78afb4e16f08a1b70ac2a8cf368f678beef57d33c952d7c50e689527",
+    "pension_evaluation.py": "145414b0928467d5661d1c778673ba13e190755128df88a0314c2444cc861c4c",
+    "pension_paths.py": "40700f0720a7b2bd596a6f96053554bfba0a9864486eacb3558f66e677e390ff",
+    "pension_power.py": "eb2c9466cabc4f5b29c9abc95aafcdcb9e6aa24c48a1df03e86b8e793bb4d794",
+    "tests/test_pension_protocol.py": "812cdeebcc2d33afc529b90d944beb8d563eceff4055716b767785b4905623b1",
+    "tests/test_pension_rebalance.py": "b89fe73f986bb72f688a9992bd803948f3669d192659dd5e4655f4684411c5ae",
+    "requirements.txt": "73964d55298ac595a756e1a277bb23c63a39e33ab679576dddb203f72740a409",
+    "docs/pension/04_2_inputs.json": "4b01e4fdafdf2539a64363e508f4388108907ce0e98242ec76a60a4fca08b357",
+    "docs/pension/04_3_checks.json": "66b42d24aef276759cbd27b14e8eeaff20fcc1594d4f6eaaf3ba08f52455b0f5",
+    "docs/pension/05_protocol.json": "56bf740d2919f494adf119d7844792f30558732d43149a2ae4a0764373bbcf53",
+    "docs/pension/05_power.json": "f628278f4e16250775e605c18d90304488befd723187836022210ee6acd8c88e",
+    "docs/pension/05_Analysis_Plan.md": "38b8121b639a2bd1a7137840d37202e23e7a8e38eefddc0b3bcd15e14b616988"
+  }
+}

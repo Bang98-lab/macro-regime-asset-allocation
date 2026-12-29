@@ -1,0 +1,73 @@
+{
+  "version": "1.0",
+  "as_of": "2026-12-29",
+  "development": {
+    "start": "2008-03-31",
+    "end": "2017-12-29",
+    "session_file_sha256": "d07276edcf1916b1e9d5b4b80b848af27ea781662f66020196e6bae4f31e6e67",
+    "weekly_pairs_before_fx_filter": 508,
+    "weekly_pairs_after_fx_filter": 496,
+    "monthly_pairs_after_fx_filter": 115
+  },
+  "holdout": {
+    "anchor": "2017-12-29",
+    "first_return_year": 2018,
+    "last_week_ending": "2025-12-26",
+    "last_month": "2025-12",
+    "scheduled_weeks": 417,
+    "scheduled_months": 96
+  },
+  "assets": ["ACWI", "AGG", "IEF", "GLD", "BIL"],
+  "weights": [0.60, 0.10, 0.15, 0.10, 0.05],
+  "reference_krw": 10000000000,
+  "primary": {
+    "id": "RQ2",
+    "stress_series": "ACWI_USD",
+    "week_ending": "W-FRI",
+    "quantile": 0.10,
+    "quantile_method": "linear",
+    "event_gap_weeks": 2,
+    "alpha_two_sided": 0.05,
+    "material_reduction_bp": 10,
+    "min_stress_weeks": 20,
+    "min_events": 10,
+    "min_valid_fraction": 0.99,
+    "block_weeks": 8,
+    "alternative_blocks": [4, 13],
+    "hac_lags": 4,
+    "resamples": 9999,
+    "seed": 20261229
+  },
+  "rebalance": {
+    "policies": ["hold", "quarter", "band", "partial", "asymmetric"],
+    "lower": 0.55,
+    "upper": 0.65,
+    "asymmetric_upper": 0.63,
+    "partial_fraction": 0.50,
+    "lag_sessions": 1,
+    "base_cost_bp": 5,
+    "cost_grid_bp": [0, 5, 10, 25],
+    "tail_fraction": 0.10,
+    "annual_margin_bp": 10,
+    "max_es_increase_bp": 10,
+    "max_weight_gap_pp": 10,
+    "min_valid_months": 80,
+    "block_months": 6,
+    "path_resamples": 1999,
+    "seed": 20261230
+  },
+  "simulation": {
+    "seed": 20261231,
+    "paths": 1000,
+    "resamples": 499,
+    "effect_bp": [0, 5, 10, 15],
+    "zero_probability": 0.35,
+    "nonzero_sd_bp": 25,
+    "ar": 0.4,
+    "missing_endpoint_probability": 0.02,
+    "cases": {
+      "reference": {"stress_probability": 0.1, "persistence": 0.4},
+      "concentrated": {"stress_probability": 0.1, "persistence": 0.7}
+    }
+  }
+}
