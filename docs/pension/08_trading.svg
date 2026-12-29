@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 260" role="img" aria-labelledby="t d" lang="ko">
+<title id="t">거래한 날과 주식 비중이 55~65% 밖에 머문 날</title>
+<desc id="d">왼쪽은 실제 매매가 발생한 거래일, 오른쪽은 주식 비중이 범위를 벗어난 거래일이다.</desc>
+<rect width="1120" height="260" rx="12" fill="#f4f8f9"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="30" y="46" fill="#526677" font-size="22" font-weight="400" text-anchor="start">2018~2025년</text>
+<text x="225" y="46" fill="#153347" font-size="25" font-weight="700" text-anchor="start">매매일 수</text>
+<text x="680" y="46" fill="#153347" font-size="25" font-weight="700" text-anchor="start">범위 이탈일 수</text>
+<text x="30" y="105" fill="#153347" font-size="24" font-weight="700" text-anchor="start">분기 복원</text>
+<rect x="225" y="79" width="315" height="32" rx="3" fill="#dfe9ed"/>
+<rect x="225" y="79" width="139.5" height="32" rx="3" fill="#49687f"/>
+<text x="610" y="105" fill="#49687f" font-size="25" font-weight="700" text-anchor="end">31일</text>
+<rect x="680" y="79" width="315" height="32" rx="3" fill="#dfe9ed"/>
+<rect x="680" y="79" width="94.5" height="32" rx="3" fill="#49687f"/>
+<text x="1065" y="105" fill="#49687f" font-size="25" font-weight="700" text-anchor="end">21일</text>
+<text x="30" y="177" fill="#153347" font-size="24" font-weight="700" text-anchor="start">월말 밴드</text>
+<rect x="225" y="151" width="315" height="32" rx="3" fill="#dfe9ed"/>
+<rect x="225" y="151" width="13.5" height="32" rx="3" fill="#086a65"/>
+<text x="610" y="177" fill="#086a65" font-size="25" font-weight="700" text-anchor="end">3일</text>
+<rect x="680" y="151" width="315" height="32" rx="3" fill="#dfe9ed"/>
+<rect x="680" y="151" width="288.0" height="32" rx="3" fill="#086a65"/>
+<text x="1065" y="177" fill="#086a65" font-size="25" font-weight="700" text-anchor="end">64일</text>
+<text x="30" y="232" fill="#526677" font-size="19" font-weight="400" text-anchor="start">두 축 모두 0~70거래일  ·  종가 기준 주식 비중 55% 미만 또는 65% 초과  ·  편도 비용 5bp</text>
+</g></svg>

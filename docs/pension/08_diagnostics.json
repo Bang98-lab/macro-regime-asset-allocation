@@ -1,0 +1,125 @@
+{
+  "06": {
+    "annual_cagr_spread": [
+      {
+        "cost_bp": 0,
+        "band_minus_quarter_bp": 11.93119435,
+        "change_from_zero_cost_bp": 0.0
+      },
+      {
+        "cost_bp": 5,
+        "band_minus_quarter_bp": 12.26989109,
+        "change_from_zero_cost_bp": 0.33869674
+      },
+      {
+        "cost_bp": 10,
+        "band_minus_quarter_bp": 12.60856983,
+        "change_from_zero_cost_bp": 0.67737548
+      },
+      {
+        "cost_bp": 25,
+        "band_minus_quarter_bp": 13.62449851,
+        "change_from_zero_cost_bp": 1.69330416
+      }
+    ],
+    "outside_55_65_at_close": {
+      "hold": {
+        "days": 1081,
+        "runs": 19,
+        "longest": 418,
+        "first": "2011-07-08",
+        "last": "2013-03-07"
+      },
+      "quarter": {
+        "days": 116,
+        "runs": 15,
+        "longest": 36,
+        "first": "2008-11-10",
+        "last": "2008-12-31"
+      },
+      "band": {
+        "days": 128,
+        "runs": 25,
+        "longest": 21,
+        "first": "2008-10-03",
+        "last": "2008-10-31"
+      },
+      "partial": {
+        "days": 205,
+        "runs": 33,
+        "longest": 21,
+        "first": "2008-10-03",
+        "last": "2008-10-31"
+      },
+      "asymmetric": {
+        "days": 70,
+        "runs": 12,
+        "longest": 21,
+        "first": "2008-10-03",
+        "last": "2008-10-31"
+      }
+    }
+  },
+  "07": {
+    "annual_cagr_spread": [
+      {
+        "cost_bp": 0,
+        "band_minus_quarter_bp": 27.22538116,
+        "change_from_zero_cost_bp": 0.0
+      },
+      {
+        "cost_bp": 5,
+        "band_minus_quarter_bp": 27.76021666,
+        "change_from_zero_cost_bp": 0.5348355
+      },
+      {
+        "cost_bp": 10,
+        "band_minus_quarter_bp": 28.29503004,
+        "change_from_zero_cost_bp": 1.06964888
+      },
+      {
+        "cost_bp": 25,
+        "band_minus_quarter_bp": 29.89933806,
+        "change_from_zero_cost_bp": 2.6739569
+      }
+    ],
+    "outside_55_65_at_close": {
+      "hold": {
+        "days": 918,
+        "runs": 27,
+        "longest": 358,
+        "first": "2023-10-30",
+        "last": "2025-04-03"
+      },
+      "quarter": {
+        "days": 21,
+        "runs": 4,
+        "longest": 15,
+        "first": "2020-03-11",
+        "last": "2020-03-31"
+      },
+      "band": {
+        "days": 64,
+        "runs": 9,
+        "longest": 21,
+        "first": "2021-04-01",
+        "last": "2021-04-30",
+        "restored_on": "2021-05-03"
+      },
+      "partial": {
+        "days": 67,
+        "runs": 17,
+        "longest": 12,
+        "first": "2020-03-16",
+        "last": "2020-03-31"
+      },
+      "asymmetric": {
+        "days": 13,
+        "runs": 2,
+        "longest": 12,
+        "first": "2020-03-16",
+        "last": "2020-03-31"
+      }
+    }
+  }
+}

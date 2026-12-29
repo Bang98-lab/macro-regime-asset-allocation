@@ -2,7 +2,7 @@
 
 2018년 1월~2025년 12월 | 원화 기준 해외자산 계정 | 환헤지 없음
 
-[개발 보고서](06_Development.md) · [분석 계획](05_Analysis_Plan.md) · [재현 안내](07_Reproduction.md) · [검정 결과](07_results.json) · [정책별 성과표](07_policies.csv)
+[투자위원회 최종 보고서](08_Committee.md) · [보고서 검산과 출력](08_Reproduction.md) · [개발 보고서](06_Development.md) · [분석 계획](05_Analysis_Plan.md) · [재현 안내](07_Reproduction.md) · [검정 결과](07_results.json) · [정책별 성과표](07_policies.csv)
 
 주식 급락 39주 중 미국 중기국채 ETF가 원화로 수익을 낸 주는 32주였다. 그중 **9주에는 같은 돈을 단기국채에 뒀을 때 계정 전체의 손실이 더 작았다.** 국채가 원화로 올랐다는 사실만으로 만기를 늘릴 이유를 설명하기 어려웠다.
 

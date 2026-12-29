@@ -1,5 +1,7 @@
 # 미국 국채와 달러, 주식 급락기에 원화 손실을 줄인 쪽은?
 
+**[투자위원회 최종 보고서](docs/pension/08_Committee.md)** · [인쇄용 4쪽](docs/pension/08_Committee.html) · [보고서 검산과 출력](docs/pension/08_Reproduction.md)
+
 [2018~2025년 검증 보고서](docs/pension/07_Holdout.md) · [개발 보고서](docs/pension/06_Development.md) · [분석 계획](docs/pension/05_Analysis_Plan.md) · [재현 안내](docs/pension/07_Reproduction.md) · [연구 문서 전체](docs/pension/README.md)
 
 글로벌 주식이 급락한 39주 중 미국 중기국채 ETF가 원화로 수익을 낸 주는 32주였다. 그중 **9주에는 단기국채를 보유한 계정의 손실이 더 작았다.** 채권이 원화로 올랐다는 사실만으로는 만기를 늘리는 게 유리한지 알 수 없다.
@@ -33,6 +35,12 @@
 개발 구간에서 수익률이 가장 높았던 절반 복원은 검증 구간에서도 거래 규모를 줄였다. 다만 전부 복원과의 연복리 차이는 연 −7.80bp였고 95% 참고 구간은 −28.10~+38.11bp였다. 연간 수익률 희생을 10bp 안으로 제한한다는 조건을 충족했는지 확정하기 어려웠다.
 
 [주문 규칙과 거래 예시](docs/pension/04_3_Rebalancing.md) · [개발 성과 20개](docs/pension/06_policies.csv) · [검증 성과 20개](docs/pension/07_policies.csv) · [검증 통계](docs/pension/07_results.json)
+
+### 비용을 아껴서 연복리가 높아졌을까?
+
+검증 기간에 월말 밴드 전부 복원의 연복리수익률은 분기 복원 대비 27.76bp 높았다. **거래비용을 0으로 둬도 격차는 27.23bp였다.** 주문 시점이 달라지면서 어떤 비중으로 시장을 지나왔는지가 수익률 차이의 대부분을 설명했다.
+
+2021년 4월에는 주식 비중이 21거래일 내내 65%를 넘었다. 월말에만 판단해 5월 3일에야 목표 비중으로 돌아왔다. [투자위원회 검토안](docs/pension/08_Committee.md)에서는 55~65%가 월말 주문 기준일 때에 한해 두 방식을 6개월간 모의 운용하는 절차를 제안했다.
 
 ## 분석 설계와 검증 범위
 
@@ -72,6 +80,7 @@ py -3.12 -m venv .venv
 .\.venv\Scripts\python.exe pension_evaluation.py
 .\.venv\Scripts\python.exe pension_holdout.py verify
 .\.venv\Scripts\python.exe pension_comparison.py
+.\.venv\Scripts\python.exe pension_committee.py
 .\.venv\Scripts\python.exe -m unittest discover -s tests -v
 ```
 
@@ -85,6 +94,7 @@ python3.12 -m venv .venv
 .venv/bin/python pension_evaluation.py
 .venv/bin/python pension_holdout.py verify
 .venv/bin/python pension_comparison.py
+.venv/bin/python pension_committee.py
 .venv/bin/python -m unittest discover -s tests -v
 ```
 
@@ -96,6 +106,7 @@ OK demo | rows=2458 | synthetic_etf=True | data/local/step04/demo/panel.csv
 OK protocol 1.0 | synthetic only | policies=5 | costs=4
 OK holdout inputs | sessions=2012 | krw_marks=1989
 OK development and holdout exhibits | checked public aggregates only
+OK committee diagnostics | public tables only
 ```
 
 테스트 요약에서 `OK`를 확인한다. 생성된 `data/local/step04/demo/panel.csv`를 열면 날짜별 ETF 5종목과 원·달러 환율을 한 줄에서 볼 수 있다. **데모의 ETF 가격은 합성값이고 환율은 실제 관측값이다.** 이 파일로 투자 성과를 해석하면 안 된다.
@@ -108,6 +119,7 @@ OK development and holdout exhibits | checked public aggregates only
 |---|---|---|
 | 2018~2025년 검증 결과 재현 | [검증용 시세 받기와 실행 순서](docs/pension/07_Reproduction.md) | [검증 분석](pension_holdout.py) |
 | 개발 경계부터 직접 계산 | [개발 자료 확보](docs/pension/04_Reproduction.md) → [개발 결과 재현](docs/pension/06_Reproduction.md) | [개발 분석](pension_development.py) |
+| 거래비용과 연속 이탈 기간 확인 | [공개 집계와 장부 검산](docs/pension/08_Reproduction.md) | [추가 계산](pension_committee.py) · [보고서 출력](pension_print.py) |
 | 계산과 그래프 검산 | [검정 설계](docs/pension/05_Analysis_Plan.md) | [독립 계산](pension_crosscheck.py) · [그래프 생성](pension_comparison.py) |
 
 검증 보고서만 재현하려면 개발 가격을 다시 받을 필요가 없다. 새로 받은 가격이 기존 해시와 다르면 별도 실행으로 저장한다. 같은 시세로 계산한 재현 결과와 가격이 개정된 뒤의 결과를 구분하기 위해서다.
