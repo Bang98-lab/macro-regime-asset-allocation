@@ -4,7 +4,7 @@
 
 [질문 1·2 공통일 입력](../docs/pension/04_2_Inputs.md) · [질문 3 거래일 전체 입력](../docs/pension/04_3_Rebalancing.md)
 
-**적용 범위**　4단계 개발 자료의 시작일은 2008-03-31, 종료 경계는 2017-12-31이다. 마지막 미국 거래일은 2017-12-29다. 단위는 일별 가격이며 아직 수익률, 급락 여부, 정책별 성과를 계산하지 않았다. 기존 거시경제 연구와 월간 예비분석은 별도 자료를 사용한다.
+**적용 범위**　4단계 개발 자료의 시작일은 2008-03-31, 종료 경계는 2017-12-31이다. 마지막 미국 거래일은 2017-12-29다. 4단계에서는 일별 가격을 준비한다. [6단계](../docs/pension/06_Reproduction.md)에서 급락과 손실, 리밸런싱 성과를 계산한다. 기존 거시경제 연구와 월간 예비분석은 별도 자료를 사용한다.
 
 ## 1. 파일 목록과 출처
 
@@ -90,3 +90,7 @@ CSV는 UTF-8이며 구분자는 쉼표, 소수점은 마침표다. 날짜는 `YY
 - sessions.csv는 미국 거래일 2,458개를 모두 담는다. date, 5종 달러 수정종가, krw_per_usd, has_fx, monthly_review, quarterly_review, possible_fill 순이다. 환율 공란 23일은 원화 평가만 제외한다. possible_fill은 직전 거래일이 월말 판단일이었는지 나타낸다. 실제 매매 여부는 해당 계정의 정책이 결정한다.
 - [review_calendar.csv의 공개본](../docs/pension/04_3_calendar.csv)은 판단일 review_date, 분기말 여부 quarterly_review, 판단일 환율 관측 여부 review_has_fx, 다음 미국 거래일 next_close, 해당일 환율 관측 여부 fill_has_fx를 담는다.
 - [checks.json의 공개본](../docs/pension/04_3_checks.json)은 실행에 사용한 자료와 일정의 해시 및 관측 수를 담는다. 4-2와 4-3의 source_manifest가 같은지 확인한다.
+
+## 개발 분석 출력
+
+실제 시세로 만든 급락 경계와 검정 결과, 정책별 성과표, 일별 장부는 모두 `data/local/step06/`에 생성된다. [결과 파일 설명](../docs/pension/06_Reproduction.md)을 참고한다.

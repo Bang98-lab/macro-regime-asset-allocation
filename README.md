@@ -4,7 +4,9 @@
 
 [연구 설계](docs/pension/README.md) · [가설과 검정](docs/pension/03_Pension_Hypotheses.md) · [분석 계획 v1.0](docs/pension/05_Analysis_Plan.md) · [리밸런싱 규칙](docs/pension/04_3_Rebalancing.md) · [데이터 명세](data/README.md) · [실행 안내](docs/pension/04_Reproduction.md)
 
-> **5단계 · 분석 계획 v1.0**　개발 자료의 거래일과 결측을 확인하고, 급락 판정·손실 비교·리밸런싱 규칙을 정했다. 합성 자료로 검정과 거래 계산을 점검했다. 실제 시장 자료에 새 가설을 적용하거나 백테스트 성과를 산출하기 전이다.
+> **6단계 · 개발 구간 분석**　[실행 순서와 결과 해석](docs/pension/06_Reproduction.md) · [분석 코드](pension_development.py) · [독립 검산](pension_crosscheck.py)
+>
+> 실제 ETF 자료로 개발 분석을 실행하면 세 질문의 결과와 매매 장부가 개인의 `data/local/step06/`에 생성된다. 공개 저장소는 분석 코드와 재현 안내를 제공한다. 2018~2025년 표본 외 검증은 남아 있다.
 
 ## 세 가지 운용 질문
 
@@ -130,5 +132,9 @@ OK protocol 1.0 | synthetic only | policies=5 | costs=4
 ```
 
 정상 실행 시 `OK rebalance | sessions=2458 | reviews=116 | quarterly=38`과 저장 경로가 나온다. 실제 ETF 가격과 출력은 `data/local/`에만 저장한다. 외부 제공처의 응답이나 과거 수정가격은 시점에 따라 달라질 수 있다.
+
+### 6. 개발 구간 분석 실행하기
+
+위의 원본 폴더를 [6단계 재현 안내](docs/pension/06_Reproduction.md)에 따라 사용한다. 원본 식별자가 다르면 별도 버전으로 관리한다. 6단계의 결과 수치, 일별 장부와 날짜별 수익률은 로컬에만 둔다.
 
 [오류 해결 및 오프라인 실행](docs/pension/04_Reproduction.md) · [설계 변경과 이전 연구](docs/README.md) · [코드 라이선스](LICENSE)
