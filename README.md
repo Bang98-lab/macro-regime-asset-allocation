@@ -2,7 +2,7 @@
 
 가상의 국내 연기금이 해외자산을 운용할 때 **달러를 같은 금액만큼 보유해도 미국 중기 국채가 단기 국채에 비해 원화 손실을 더 줄일까?** 같은 날짜에 다른 자산은 그대로 두고 미국 7~10년 국채 ETF(IEF)를 1~3개월 국채 ETF(BIL)로 교체해 비교한다.
 
-**현재 4단계 · 데이터 재현까지 완료**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. 지금 재현할 수 있는 결과는 환율·거래일 점검과 ETF 가격 결합이다. 새 가설검정과 환헤지 비율 선정은 아직 진행하지 않았다.
+**현재 4단계 · 데이터 점검 및 재현**　기존 월간 예비분석을 본 뒤 연구를 다시 설계했다. 지금 재현할 수 있는 결과는 환율·거래일 점검과 ETF 가격 결합이다. 새 가설검정과 환헤지 비율 선정은 아직 진행하지 않았다.
 
 [연구 문서](docs/pension/) · [데이터와 변수 설명](data/README.md) · [상세 실행 안내와 오류 해결](docs/pension/04_Reproduction.md) · [분석 입력 생성 코드](pension_data.py)
 
@@ -49,6 +49,8 @@ OK demo | rows=2458 | synthetic_etf=True | data/local/step04/demo/panel.csv
 ```
 
 테스트 마지막 줄에 `OK`가 뜨면 된다. 생성된 `data/local/step04/demo/panel.csv`를 열면 날짜별 ETF 5종목과 원·달러 환율을 한 줄에서 볼 수 있다. **데모의 ETF 가격은 합성값이고 환율은 실제 관측값이다.** 이 파일로 투자 성과를 해석하면 안 된다.
+
+[GitHub Actions 실행 기록](https://github.com/Bang98-lab/macro-regime-asset-allocation/actions/workflows/reproduce-data.yml)에서 운영체제별 점검 상태를 확인할 수 있다. [자동 점검 설정](.github/workflows/reproduce-data.yml)은 공개 자료와 합성 예제만 사용한다. 신규 시세 요청은 아래 4번에서 별도로 실행한다.
 
 ### 4. 실제 ETF 가격이 필요할 때만 실행하기
 
