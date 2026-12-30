@@ -2,9 +2,17 @@
 
 가상 국내 연기금 해외자산 100억 원을 대상으로 한 연구 · 2008~2025년 · Python
 
-**[투자위원회 최종 보고서](docs/pension/08_Committee.md)** · [인쇄용 4쪽](docs/pension/08_Committee.html) · [보고서 검산과 출력](docs/pension/08_Reproduction.md)
+## 처음 읽는 순서
 
-[2018~2025년 검증 보고서](docs/pension/07_Holdout.md) · [개발 보고서](docs/pension/06_Development.md) · [분석 계획](docs/pension/05_Analysis_Plan.md) · [재현 안내](docs/pension/07_Reproduction.md) · [연구 문서 전체](docs/pension/README.md)
+| 목적 | 읽을 문서와 순서 |
+|---|---|
+| 주요 결과만 확인 | **[최종 보고서](docs/pension/08_Committee.md)** (4쪽) → 아래 연구 요약 |
+| 연구 내용을 공부 | [01 연구과제 정의](docs/pension/01_Pension_Research_Brief.md) → [03 가설](docs/pension/03_Pension_Hypotheses.md) → [04-3 매매 규칙](docs/pension/04_3_Rebalancing.md) → [05 분석 계획](docs/pension/05_Analysis_Plan.md) → [06 개발 결과](docs/pension/06_Development.md) → [07 표본 외 검증](docs/pension/07_Holdout.md) |
+| 직접 실행하고 검산 | [입력 준비](docs/pension/04_Reproduction.md) → [개발 재현](docs/pension/06_Reproduction.md) → [검증 재현](docs/pension/07_Reproduction.md) → [보고서 검산](docs/pension/08_Reproduction.md) |
+
+[인쇄용 4쪽](docs/pension/08_Committee.html) · [선행연구·데이터 점검 등 전체 문서 목록](docs/pension/README.md)
+
+## 연구 요약
 
 글로벌 주식이 급락한 39주 중 미국 중기국채 ETF가 원화로 수익을 낸 주는 32주였다. 그중 **9주에는 단기국채를 보유한 계정의 손실이 더 작았다.** 채권이 원화로 올랐다는 사실만으로는 만기를 늘리는 게 유리한지 알 수 없다.
 
