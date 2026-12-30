@@ -1,6 +1,6 @@
 # 방어자산과 리밸런싱 연구 문서
 
-[프로젝트 첫 화면](../../README.md) · [데이터 명세](../../data/README.md) · [이전 연구 보관본](https://github.com/Bang98-lab/macro-regime-asset-allocation/tree/archive/previous-research)
+[전체 프로젝트 및 데이터 흐름도](00_Project_Flow.md) · [프로젝트 첫 화면](../../README.md) · [데이터 명세](../../data/README.md) · [이전 연구 보관본](https://github.com/Bang98-lab/macro-regime-asset-allocation/tree/archive/previous-research)
 
 [투자위원회 최종 보고서](08_Committee.md) · [보고서 검산과 출력](08_Reproduction.md) · [표본 외 검증 보고서](07_Holdout.md) · [개발 보고서](06_Development.md) · [검증 재현 순서](07_Reproduction.md)
 
