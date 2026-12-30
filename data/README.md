@@ -4,6 +4,32 @@
 
 처음 읽는다면 1~4절에서 데이터의 의미와 사용처를 확인한다. 실제 가격을 받아 분석을 실행하려면 5절부터 따라가면 된다.
 
+## 전체 데이터 사전
+
+**[전체 데이터 파일과 컬럼 설명](DATA_DICTIONARY.md)** · [컬럼 사전 CSV](data_dictionary.csv)
+
+원본부터 성과표까지 기준 실행본의 CSV 33개 경로(개발·검증·공개 사본 포함), 파일별 컬럼 정의 274건을 정리했다. 각 파일의 출처 또는 생성 코드, 행 수, 자료형·단위, 분석 사용처, 결측 처리, 공개 여부를 볼 수 있다. JSON 설정·검증·집계 결과 필드도 전체 데이터 사전에 설명했다.
+
+| 단계 | 파일 | 주요 컬럼과 이용 목적 |
+|---|---|---|
+| 원본 | `prices.csv` (직접 다운로드) | Date, ACWI, AGG, IEF, GLD, BIL: 날짜별 수정종가 |
+| 원본 | [개발 전반](raw/early/fx.csv) · [개발 후반](raw/late/fx.csv) · [검증](raw/holdout/fx.csv) 환율 CSV | observation_date, DEXKOUS: 원·달러 환율 원본 및 결합 키 |
+| 자료 시험 | [synthetic_etf.csv](examples/synthetic_etf.csv) | Date와 합성 가격 5종: 형식·결합 시험, 실증 분석에 사용하지 않음 |
+| 전처리 | [fx_daily.csv](processed/fx_daily.csv) · [holdout_fx_daily.csv](processed/holdout_fx_daily.csv) | date, krw_per_usd, has_fx: 거래일별 원화 평가 가능 여부 |
+| 전처리 | [endpoints.csv](processed/endpoints.csv) | frequency, scheduled_date, last_common_date, exact_pair, common_pair: 주·월 평가일과 원화 수익률의 유효 구간 |
+| 전처리 | `panel.csv` | date, source, 5종 가격, 환율, has_fx: 가격·환율 결합 |
+| 분석 입력 | `daily.csv` | 관측된 가격·환율, session_number: 원화 평가 가능 날짜 및 원래 거래일 위치 검증 |
+| 분석 입력 | `weekly_pairs.csv`, `monthly_pairs.csv` | start_date/end_date, start_/end_ 가격·환율: 연속 평가일 수익률 검산 |
+| 분석 입력 | `sessions.csv`, [04_3_calendar.csv](../docs/pension/04_3_calendar.csv) 및 로컬 `review_calendar.csv` | monthly_review, quarterly_review, possible_fill, review_date, next_close 등: 월말 판단과 다음 종가 매매 |
+| 분석 | `weekly.csv`, `monthly.csv`, `weekly_common.csv` | ACWI 등 자산 수익률(소수), krw_per_usd(환율 수익률), valid_fx: 기간별 달러 수익률·원화 수익률 계산 |
+| 분석 | `weekly_effects.csv` | stress, bond, fx, cross, event, *_effect_bp: 급락 분류·수익 분해·손실 차이 검정 |
+| 결과 | `leave_one_event.csv` | event, weeks, mean_without_bp: 특정 급락 사건을 제외한 민감도 |
+| 결과 | `ledger_base.csv` | usd, krw, signal, order_processed, gross_usd, fee_usd, w_*, policy: 비용·보유 비중 및 일별 장부 |
+| 공개 결과 | [06_policies.csv](../docs/pension/06_policies.csv) · [07_policies.csv](../docs/pension/07_policies.csv) | cost_bp, policy, cagr, max_drawdown, es90, turnover_per_year 등: 정책 성과 비교 |
+| 검증 및 집계 | [JSON 파일별 필드·사용처](DATA_DICTIONARY.md#json-설정검증-및-통계-결과) | 입력 해시·관측 기간·표본 수, 사전 설정, 가설검정 집계 및 진단 |
+
+공개된 연구 CSV 10개는 저장소에 실제 파일로 포함되어 있다(새로 추가한 컬럼 사전 CSV와 별도). ETF 가격 및 해당 가격을 복원할 수 있는 파생 데이터는 공개하지 않고 로컬에서 생성한다. 설정과 계층형 통계 집계는 JSON으로 보존하여 기존 분석 코드와 검증 기록을 유지한다. 이전 연구 보관 브랜치의 데이터는 현재 분석의 입력이 아니다.
+
 ## 1. 원본 데이터와 사용하는 컬럼
 
 ### 1-1. ETF 가격 (Yahoo Finance)
