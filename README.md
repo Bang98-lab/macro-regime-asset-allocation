@@ -7,7 +7,7 @@
 | 목적 | 읽을 문서와 순서 |
 |---|---|
 | 주요 결과만 확인 | **[최종 보고서](docs/pension/08_Committee.md)** (4쪽) → 아래 연구 요약 |
-| 연구에 사용한 데이터 | **[데이터 출처·컬럼 설명·공개 CSV](data/README.md)** → [05 분석 계획](docs/pension/05_Analysis_Plan.md) |
+| 연구에 사용한 데이터 | **[데이터 출처와 다운로드](data/README.md)** → **[전체 데이터·컬럼 사전](data/DATA_DICTIONARY.md)** ([CSV](data/data_dictionary.csv)) → [05 분석 계획](docs/pension/05_Analysis_Plan.md) |
 | 연구 내용을 공부 | [01 연구과제 정의](docs/pension/01_Pension_Research_Brief.md) → [03 가설](docs/pension/03_Pension_Hypotheses.md) → [데이터 설명](data/README.md) → [04-3 매매 규칙](docs/pension/04_3_Rebalancing.md) → [05 분석 계획](docs/pension/05_Analysis_Plan.md) → [06 개발 결과](docs/pension/06_Development.md) → [07 표본 외 검증](docs/pension/07_Holdout.md) |
 | 직접 실행하고 검산 | [데이터 다운로드](data/README.md) → [입력 준비](docs/pension/04_Reproduction.md) → [개발 재현](docs/pension/06_Reproduction.md) → [검증 재현](docs/pension/07_Reproduction.md) → [보고서 검산](docs/pension/08_Reproduction.md) |
 
