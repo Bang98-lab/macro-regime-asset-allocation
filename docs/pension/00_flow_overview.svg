@@ -1,0 +1,60 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 1088" width="1120" height="1088" role="img" aria-labelledby="title desc" lang="ko">
+<title id="title">연구 흐름 한눈에 보기</title><desc id="desc">연구 질문과 두 기간의 원본 가격·환율, 개발 기준을 고정한 검증과 최종 보고서로 이어지는 순서</desc>
+<defs><marker id="arrow" markerWidth="10" markerHeight="10" refX="8" refY="5" orient="auto" markerUnits="userSpaceOnUse"><path d="M0 0 L9 5 L0 10 Z" fill="#526f82"/></marker></defs>
+<rect width="1120" height="1088" rx="22" fill="#F3F7FA"/>
+<g font-family="Noto Sans CJK KR, Malgun Gothic, Apple SD Gothic Neo, sans-serif">
+<text x="34" y="49" font-size="34" fill="#152F42" font-weight="700" text-anchor="start">연구가 진행되는 순서</text>
+<text x="34" y="87" font-size="21" fill="#4B6476" font-weight="400" text-anchor="start">한국 투자자의 원화 손실과 리밸런싱을 검증하는 프로젝트</text>
+<rect x="35" y="108" width="22" height="22" rx="4" fill="#E7F4EB" stroke="#176746" stroke-width="1.5"/>
+<text x="66" y="126" font-size="18" fill="#176746" font-weight="700" text-anchor="start">GitHub 공개 파일</text>
+<rect x="300" y="108" width="22" height="22" rx="4" fill="#E6F0FA" stroke="#245884" stroke-width="1.5"/>
+<text x="331" y="126" font-size="18" fill="#245884" font-weight="700" text-anchor="start">로컬 생성 파일</text>
+<rect x="562" y="108" width="22" height="22" rx="4" fill="#F0EAFE" stroke="#65439B" stroke-width="1.5"/>
+<text x="593" y="126" font-size="18" fill="#65439B" font-weight="700" text-anchor="start">처리·분석 코드</text>
+<rect x="830" y="108" width="22" height="22" rx="4" fill="#FFF2D9" stroke="#936011" stroke-width="1.5"/>
+<text x="861" y="126" font-size="18" fill="#936011" font-weight="700" text-anchor="start">결과·판단</text>
+<rect x="35" y="153" width="1050" height="134" rx="14" fill="#F0EAFE" stroke="#65439B" stroke-width="1.5"/>
+<rect x="38" y="165" width="5" height="110" rx="2" fill="#65439B" stroke="none" stroke-width="1.5"/>
+<text x="58" y="187" font-size="25" fill="#65439B" font-weight="700" text-anchor="start">1  연구 질문과 검정 계획</text>
+<text x="58" y="219" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">RQ1  국채 수익과 달러 강세 중 무엇이 손실을 방어했나?</text>
+<text x="58" y="247" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">RQ2  평소 분산 효과가 급락기에도 유지되나?</text>
+<text x="58" y="275" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">RQ3  어떤 리밸런싱 규칙이 비용·위험·성과를 바꾸나?</text>
+<polyline points="560,287 560,314" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="35" y="315" width="1050" height="125" rx="14" fill="#FFFFFF" stroke="#526F82" stroke-width="1.5"/>
+<rect x="38" y="327" width="5" height="101" rx="2" fill="#526F82" stroke="none" stroke-width="1.5"/>
+<text x="58" y="349" font-size="25" fill="#526F82" font-weight="700" text-anchor="start">2  원본 확보와 날짜 정리</text>
+<text x="58" y="381" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">Yahoo Finance → ETF 수정종가 prices.csv  (로컬)</text>
+<text x="58" y="409" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">FRED → 원·달러 환율 fx.csv  (공개)  +  XNYS 미국 거래일</text>
+<polyline points="560,440 560,463 289,463 289,490" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="560,463 831,463 831,490" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<rect x="35" y="492" width="508" height="237" rx="14" fill="#F0EAFE" stroke="#65439B" stroke-width="1.5"/>
+<rect x="38" y="504" width="5" height="213" rx="2" fill="#65439B" stroke="none" stroke-width="1.5"/>
+<text x="58" y="526" font-size="25" fill="#65439B" font-weight="700" text-anchor="start">3  개발 구간</text>
+<text x="58" y="558" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">2008-03-31 ~ 2017-12-29</text>
+<text x="58" y="586" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">2,458거래일 → 주간 508구간</text>
+<text x="58" y="614" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">과거 수익률로 급락 기준을 계산</text>
+<text x="58" y="642" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">가설검정·5개 규칙 백테스트</text>
+<text x="58" y="670" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">06_calibration.json (고정 경계)</text>
+<text x="58" y="698" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">06_results.json / 06_policies.csv</text>
+<rect x="577" y="492" width="508" height="237" rx="14" fill="#F0EAFE" stroke="#65439B" stroke-width="1.5"/>
+<rect x="580" y="504" width="5" height="213" rx="2" fill="#65439B" stroke="none" stroke-width="1.5"/>
+<text x="600" y="526" font-size="25" fill="#65439B" font-weight="700" text-anchor="start">4  표본 외 검증</text>
+<text x="600" y="558" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">2017-12-29 ~ 2025-12-31</text>
+<text x="600" y="586" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">2,012거래일 → 주간 417구간</text>
+<text x="600" y="614" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">개발에서 정한 급락 기준 그대로</text>
+<text x="600" y="642" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">동일 가설·동일 규칙을 새 기간에 적용</text>
+<text x="600" y="670" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">07_results.json / 07_policies.csv</text>
+<text x="600" y="698" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">수익률·장부는 로컬에만 저장</text>
+<polyline points="289,729 289,757 831,757 831,729" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" stroke-dasharray="7 6" marker-end="url(#arrow)"/>
+<rect x="389" y="740" width="342" height="35" rx="8" fill="#F3F7FA" stroke="none" stroke-width="1.5"/>
+<text x="560" y="765" font-size="19" fill="#4B6476" font-weight="700" text-anchor="middle">개발 경계만 전달 · 새로 맞추지 않음</text>
+<polyline points="150,729 150,797 560,797 560,821" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
+<polyline points="970,729 970,797 560,797" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/>
+<rect x="35" y="823" width="1050" height="130" rx="14" fill="#FFF2D9" stroke="#936011" stroke-width="1.5"/>
+<rect x="38" y="835" width="5" height="106" rx="2" fill="#936011" stroke="none" stroke-width="1.5"/>
+<text x="58" y="857" font-size="25" fill="#936011" font-weight="700" text-anchor="start">5  결과 비교와 투자위원회 검토안</text>
+<text x="58" y="889" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">두 기간의 손실 차이·신뢰구간·연복리·낙폭·거래비용 비교</text>
+<text x="58" y="917" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">08_diagnostics.json  →  08_Committee.md / 08_Committee.html</text>
+<text x="35" y="1004" font-size="20" fill="#4B6476" font-weight="400" text-anchor="start">개발 = 기준을 정하고 처음 분석하는 기간  /  검증 = 그 기준을 다른 기간에서 점검하는 과정</text>
+<text x="35" y="1041" font-size="20" fill="#4B6476" font-weight="400" text-anchor="start">합성 ETF는 설치·코드 시험에만 사용한다. 실제 분석 경로에 들어가지 않는다.</text>
+</g></svg>
