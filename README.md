@@ -2,10 +2,21 @@
 
 가상 국내 연기금 해외자산 100억 원을 대상으로 한 연구 · 2008~2025년 · Python
 
+## 프로젝트 흐름부터 보기
+
+**[처음부터 끝까지 데이터 흐름도 보기](docs/pension/00_Project_Flow.md)** — 원본 CSV, 전처리 파일, 분석 입력, 가설검정과 백테스트 결과, 최종 보고서까지 연결했다. 처음 보는 사람은 이 페이지부터 읽으면 된다.
+
+연구과제 정의(01) → 선행연구(02) → 가설(03) → 데이터 준비(04) → 검정·매매 기준 고정(05) → 개발 분석(06) → 표본 외 검증(07) → 최종 보고서(08)
+
+[![연구 전체 순서: 원본 데이터, 개발, 표본 외 검증, 결과 비교](docs/pension/00_flow_overview.svg)](docs/pension/00_Project_Flow.md)
+
+[개발 CSV 상세 흐름](docs/pension/00_flow_development.svg) · [검증 CSV 상세 흐름](docs/pension/00_flow_holdout.svg)
+
 ## 처음 읽는 순서
 
 | 목적 | 읽을 문서와 순서 |
 |---|---|
+| 처음 연구를 이해할 때 | **[전체 흐름도와 CSV 변환 예시](docs/pension/00_Project_Flow.md)** |
 | 주요 결과만 확인 | **[최종 보고서](docs/pension/08_Committee.md)** (4쪽) → 아래 연구 요약 |
 | 연구에 사용한 데이터 | **[데이터 출처와 다운로드](data/README.md)** → **[전체 데이터·컬럼 사전](data/DATA_DICTIONARY.md)** ([CSV](data/data_dictionary.csv)) → [05 분석 계획](docs/pension/05_Analysis_Plan.md) |
 | 연구 내용을 공부 | [01 연구과제 정의](docs/pension/01_Pension_Research_Brief.md) → [03 가설](docs/pension/03_Pension_Hypotheses.md) → [데이터 설명](data/README.md) → [04-3 매매 규칙](docs/pension/04_3_Rebalancing.md) → [05 분석 계획](docs/pension/05_Analysis_Plan.md) → [06 개발 결과](docs/pension/06_Development.md) → [07 표본 외 검증](docs/pension/07_Holdout.md) |
