@@ -7,8 +7,9 @@
 | 목적 | 읽을 문서와 순서 |
 |---|---|
 | 주요 결과만 확인 | **[최종 보고서](docs/pension/08_Committee.md)** (4쪽) → 아래 연구 요약 |
-| 연구 내용을 공부 | [01 연구과제 정의](docs/pension/01_Pension_Research_Brief.md) → [03 가설](docs/pension/03_Pension_Hypotheses.md) → [04-3 매매 규칙](docs/pension/04_3_Rebalancing.md) → [05 분석 계획](docs/pension/05_Analysis_Plan.md) → [06 개발 결과](docs/pension/06_Development.md) → [07 표본 외 검증](docs/pension/07_Holdout.md) |
-| 직접 실행하고 검산 | [입력 준비](docs/pension/04_Reproduction.md) → [개발 재현](docs/pension/06_Reproduction.md) → [검증 재현](docs/pension/07_Reproduction.md) → [보고서 검산](docs/pension/08_Reproduction.md) |
+| 연구에 사용한 데이터 | **[데이터 출처·컬럼 설명·공개 CSV](data/README.md)** → [05 분석 계획](docs/pension/05_Analysis_Plan.md) |
+| 연구 내용을 공부 | [01 연구과제 정의](docs/pension/01_Pension_Research_Brief.md) → [03 가설](docs/pension/03_Pension_Hypotheses.md) → [데이터 설명](data/README.md) → [04-3 매매 규칙](docs/pension/04_3_Rebalancing.md) → [05 분석 계획](docs/pension/05_Analysis_Plan.md) → [06 개발 결과](docs/pension/06_Development.md) → [07 표본 외 검증](docs/pension/07_Holdout.md) |
+| 직접 실행하고 검산 | [데이터 다운로드](data/README.md) → [입력 준비](docs/pension/04_Reproduction.md) → [개발 재현](docs/pension/06_Reproduction.md) → [검증 재현](docs/pension/07_Reproduction.md) → [보고서 검산](docs/pension/08_Reproduction.md) |
 
 [인쇄용 4쪽](docs/pension/08_Committee.html) · [선행연구·데이터 점검 등 전체 문서 목록](docs/pension/README.md)
 
@@ -72,7 +73,7 @@
 | 위치 | 내용 |
 |---|---|
 | [docs/pension/](docs/pension/README.md) | 연구 정의부터 최종 보고서까지 1~8단계 |
-| [data/](data/README.md) | 공개 환율, 평가일, 합성 예제와 시세 확보 방법 |
+| [data/](data/README.md) | 원본 출처, 사용 컬럼, 공개 환율 CSV, 평가일, 합성 예제, 실제 시세 다운로드 방법 |
 | [pension_data.py](pension_data.py) · [pension_data_audit.py](pension_data_audit.py) | 자료 확보 및 일별·주별·월별 입력 검증 |
 | [pension_protocol.py](pension_protocol.py) · [pension_rebalance.py](pension_rebalance.py) | 주 검정, 매매 규칙 및 시뮬레이션 |
 | [pension_development.py](pension_development.py) · [pension_holdout.py](pension_holdout.py) | 개발과 표본 외 분석 실행 |
