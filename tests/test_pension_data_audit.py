@@ -2,6 +2,7 @@ import tempfile
 import unittest
 from pathlib import Path
 from unittest.mock import patch
+from io import BytesIO
 
 import numpy as np
 import pandas as pd
@@ -92,12 +93,49 @@ class PensionAuditTests(unittest.TestCase):
             prices = pd.DataFrame(1., index=dates, columns=audit.ASSETS)
             spot = pd.Series([1000., 1100.], index=dates, name="DEXKOUS")
             target = Path(folder) / "late"
-            with patch("design_audit.early_market") as early, patch.object(
-                audit.market_data, "download", return_value=(prices, spot)
+            with patch.object(audit, "prepare_early_snapshot") as early, patch.object(
+                audit, "download_late_snapshot", return_value=(prices, spot)
             ):
                 audit.prepare(Path("data/local/design"), target)
-                early.assert_called_once_with()
+                early.assert_called_once_with(audit.EARLY_CACHE)
             for name, expected in (("prices", prices), ("fx", spot.to_frame())):
                 got = audit.read_quotes(target / (name + ".csv"), list(expected.columns),
                                         audit.SPLIT, audit.END)
                 pd.testing.assert_frame_equal(got, expected)
+
+    def test_early_snapshot_acquires_and_reuses_cache(self):
+        dates = pd.to_datetime(["2009-12-01"])
+        prices = pd.DataFrame(100., index=dates, columns=audit.ASSETS)
+        vendor = pd.concat({"Adj Close": prices}, axis=1)
+        contents = b"observation_date,DEXKOUS\n2009-12-01,1150\n"
+        with tempfile.TemporaryDirectory() as folder:
+            early = Path(folder) / "early"
+            with patch("yfinance.download", return_value=vendor) as get_prices, \
+                 patch.object(audit, "urlopen", return_value=BytesIO(contents)) as get_fx:
+                audit.prepare_early_snapshot(early)
+                audit.prepare_early_snapshot(early)
+                get_prices.assert_called_once_with(
+                    audit.ASSETS, start="2008-03-01", end="2010-01-01",
+                    auto_adjust=False, threads=False, progress=False, ignore_tz=True)
+                get_fx.assert_called_once_with(audit.EARLY_FX_URL, timeout=90)
+                self.assertEqual((early / "fx.csv").read_bytes(), contents)
+                got = audit.read_quotes(early / "etf.csv", audit.ASSETS,
+                                        "2008-03-01", "2009-12-31")
+                pd.testing.assert_frame_equal(got, prices)
+
+    def test_late_snapshot_keeps_adjusted_prices_in_asset_order(self):
+        dates = pd.to_datetime(["2010-01-04"])
+        prices = pd.DataFrame([list(range(100, 105))], index=dates, columns=audit.ASSETS[::-1])
+        vendor = pd.concat({"Adj Close": prices}, axis=1)
+        spot = pd.Series([1150.], index=dates, name="DEXKOUS")
+        with patch("yfinance.download", return_value=vendor) as get_prices, \
+             patch.object(audit.pd, "read_csv", return_value=spot.to_frame()) as get_fx:
+            got, fx = audit.download_late_snapshot()
+            get_prices.assert_called_once_with(
+                audit.ASSETS, start="2009-12-01", end="2018-01-01", interval="1d",
+                auto_adjust=False, threads=False, progress=False,
+                ignore_tz=True, group_by="column")
+            get_fx.assert_called_once_with(audit.LATE_FX_URL, index_col=0,
+                                           parse_dates=[0], na_values=["."])
+            pd.testing.assert_frame_equal(got, prices.loc[:, audit.ASSETS])
+            pd.testing.assert_series_equal(fx, spot)

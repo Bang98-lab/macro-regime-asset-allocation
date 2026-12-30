@@ -1,6 +1,6 @@
 # 방어자산과 리밸런싱 연구 문서
 
-[프로젝트 첫 화면](../../README.md) · [데이터 명세](../../data/README.md) · [이전 연구](../README.md)
+[프로젝트 첫 화면](../../README.md) · [데이터 명세](../../data/README.md) · [이전 연구 보관본](https://github.com/Bang98-lab/macro-regime-asset-allocation/tree/archive/previous-research)
 
 [투자위원회 최종 보고서](08_Committee.md) · [보고서 검산과 출력](08_Reproduction.md) · [표본 외 검증 보고서](07_Holdout.md) · [개발 보고서](06_Development.md) · [검증 재현 순서](07_Reproduction.md)
 
@@ -19,7 +19,7 @@
 | 7 | [표본 외 검증](07_Holdout.md) · [재현](07_Reproduction.md) | 개발 경계를 고정한 2018~2025년 손실 비교와 리밸런싱 |
 | 8 | [투자위원회 검토안](08_Committee.md) · [인쇄본](08_Committee.html) · [검산](08_Reproduction.md) | 국채 만기, 거래비용과 연속 이탈 기간, 모의 운용 조건 |
 
-4-1은 [기존 선물환 자료 조사](../archive/fx/README.md)로 보관했다. 환헤지율은 현재 검정 대상에서 제외했다.
+4-1은 [기존 선물환 자료 조사](https://github.com/Bang98-lab/macro-regime-asset-allocation/blob/75ecad7a5e665de2e4335897643deeb118a99096/docs/archive/fx/README.md)로 보관했다. 환헤지율은 현재 검정 대상에서 제외했다.
 
 ## 같은 자료로 서로 다른 질문을 검증하는 방법
 

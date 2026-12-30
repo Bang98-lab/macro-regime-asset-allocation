@@ -3,6 +3,7 @@
 *.csv
 !raw/early/fx.csv
 !raw/late/fx.csv
+!raw/holdout/fx.csv
 !processed/fx_daily.csv
 !processed/endpoints.csv
 !examples/synthetic_etf.csv

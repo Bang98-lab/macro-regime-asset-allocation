@@ -1,4 +1,6 @@
-# 미국 국채와 달러, 주식 급락기에 원화 손실을 줄인 쪽은?
+# 원화 기준 글로벌 멀티에셋 포트폴리오의 방어자산과 리밸런싱
+
+가상 국내 연기금 해외자산 100억 원을 대상으로 한 연구 · 2008~2025년 · Python
 
 **[투자위원회 최종 보고서](docs/pension/08_Committee.md)** · [인쇄용 4쪽](docs/pension/08_Committee.html) · [보고서 검산과 출력](docs/pension/08_Reproduction.md)
 
@@ -54,6 +56,20 @@
 [분석 계획](docs/pension/05_Analysis_Plan.md)에 따라 개발 구간에서 ACWI 달러 주간 수익률의 하위 10% 경계(약 −2.5594%)를 구했다. [저장한 값](docs/pension/06_calibration.json)을 검증 구간에 적용했다. 평균 손실 차이가 0이라는 주 가설의 양측 p값은 개발 0.0061, 검증 0.5798이었다. 이 값만으로 기간 간 차이가 유의하다고 해석할 수 없다.
 
 실제 ETF 수정종가와 연준 H.10 원·달러 환율을 사용했다. 시세 이용 조건에 따라 ETF 원본과 개별 수익률, 거래 장부는 로컬에만 둔다. 공개 환율, 출처, 결측일, 코드, 집계 결과는 [데이터 명세](data/README.md)에서 확인할 수 있다.
+
+## 저장소 구성
+
+기본 브랜치(main)에는 이 연구의 문서와 실행 코드만 둔다.
+
+| 위치 | 내용 |
+|---|---|
+| [docs/pension/](docs/pension/README.md) | 연구 정의부터 최종 보고서까지 1~8단계 |
+| [data/](data/README.md) | 공개 환율, 평가일, 합성 예제와 시세 확보 방법 |
+| [pension_data.py](pension_data.py) · [pension_data_audit.py](pension_data_audit.py) | 자료 확보 및 일별·주별·월별 입력 검증 |
+| [pension_protocol.py](pension_protocol.py) · [pension_rebalance.py](pension_rebalance.py) | 주 검정, 매매 규칙 및 시뮬레이션 |
+| [pension_development.py](pension_development.py) · [pension_holdout.py](pension_holdout.py) | 개발과 표본 외 분석 실행 |
+| [pension_committee.py](pension_committee.py) · [pension_print.py](pension_print.py) | 최종 보고서의 검산과 인쇄용 문서 생성 |
+| [tests/](tests/) | 최종 연구의 단위·통합 테스트 |
 
 ## 처음 실행하기
 
@@ -124,4 +140,8 @@ OK committee diagnostics | public tables only
 
 검증 보고서만 재현하려면 개발 가격을 다시 받을 필요가 없다. 새로 받은 가격이 기존 해시와 다르면 별도 실행으로 저장한다. 같은 시세로 계산한 재현 결과와 가격이 개정된 뒤의 결과를 구분하기 위해서다.
 
-[연구가 바뀐 과정](docs/README.md) · [연구 질문과 가설](docs/pension/03_Pension_Hypotheses.md) · [코드 라이선스](LICENSE)
+## 이전 연구 기록
+
+거시경제 국면별 자산배분 및 원화 월간 예비분석, 환헤지 설계 초안은 [archive/previous-research](https://github.com/Bang98-lab/macro-regime-asset-allocation/tree/archive/previous-research) 브랜치에서 확인할 수 있다. 이 연구를 실행하는 데 보관 브랜치는 필요하지 않다.
+
+[현재 연구 문서](docs/README.md) · [연구 질문과 가설](docs/pension/03_Pension_Hypotheses.md) · [코드 라이선스](LICENSE)

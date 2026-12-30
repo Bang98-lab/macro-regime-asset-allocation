@@ -48,4 +48,4 @@ OK inputs | daily.csv=2435 | weekly_pairs.csv=496 | monthly_pairs.csv=115
 
 기존 내려받기 자료와 새로 요청한 자료는 거래일이 모두 같았다. 종목별·날짜별 수정주가의 상대 차이 절댓값 중 최댓값은 약 1.71 ppm이었다. 비교식은 `abs(신규 가격 / 기존 가격 - 1) * 1e6`이다. 한 번에 새로 받은 가격만 사용했다. 해시는 파일의 동일성을 확인하며 공급사의 가격 수정 이력까지 입증하지 않는다. GitHub에는 시세가 들어간 표를 게시하지 않는다.
 
-[선물환 조사 기록](../archive/fx/README.md)에 남긴 대로 기존 환헤지 가설은 철회했다. 선물환 참고 호가와 달러선물 종가를 현재 데이터에 포함하지 않았다.
+[선물환 조사 기록](https://github.com/Bang98-lab/macro-regime-asset-allocation/blob/75ecad7a5e665de2e4335897643deeb118a99096/docs/archive/fx/README.md)에 남긴 대로 기존 환헤지 가설은 철회했다. 선물환 참고 호가와 달러선물 종가를 현재 데이터에 포함하지 않았다.

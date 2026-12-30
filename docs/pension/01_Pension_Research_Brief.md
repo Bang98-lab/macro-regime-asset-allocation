@@ -54,7 +54,7 @@ RQ2의 A와 C는 매 기간 동일 원금에서 출발하는 만기 비교다. R
 
 ## 6. 변경 기록
 
-2026-12-29에 RQ3을 환헤지 비율에서 리밸런싱 규칙으로 변경했다. [기존 호가 조사](../archive/fx/04_1_FX_Acquisition.md)는 자료 제약을 남긴 기록이다. [새 입력과 다섯 정책](04_3_Rebalancing.md)에 따라 원본 ETF 거래일 전체를 사용한다. 위험 한도, 비열등성 허용폭과 검증 절차는 [분석 계획 v1.0](05_Analysis_Plan.md)에 기록했다.
+2026-12-29에 RQ3을 환헤지 비율에서 리밸런싱 규칙으로 변경했다. [기존 호가 조사](https://github.com/Bang98-lab/macro-regime-asset-allocation/blob/75ecad7a5e665de2e4335897643deeb118a99096/docs/archive/fx/04_1_FX_Acquisition.md)는 자료 제약을 남긴 기록이다. [새 입력과 다섯 정책](04_3_Rebalancing.md)에 따라 원본 ETF 거래일 전체를 사용한다. 위험 한도, 비열등성 허용폭과 검증 절차는 [분석 계획 v1.0](05_Analysis_Plan.md)에 기록했다.
 
 ## 제도적 배경 자료
 

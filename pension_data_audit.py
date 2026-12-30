@@ -3,14 +3,13 @@ import argparse
 import hashlib
 import json
 from pathlib import Path
+from urllib.request import urlopen
 
 import exchange_calendars as xc
 import numpy as np
 import pandas as pd
 
-import market_data
-
-ASSETS = market_data.ASSETS
+ASSETS = ["ACWI", "AGG", "IEF", "GLD", "BIL"]
 START, SPLIT, EARLY_END, END = "2008-03-31", "2009-12-01", "2009-12-31", "2017-12-31"
 
 
@@ -113,14 +112,53 @@ def audit_files(paths):
     }
 
 
-def prepare(early, late):
-    """Optional acquisition for a fresh checkout using existing download conventions."""
-    import design_audit
+# Optional split-snapshot acquisition for repeating the historical data audit.
+# The final development and holdout studies use pension_data.py and
+# pension_holdout.py; neither depends on the archived macro/pilot research.
+EARLY_CACHE = Path("data/local/design")
+EARLY_FX_URL = ("https://fred.stlouisfed.org/graph/fredgraph.csv?"
+                "id=DEXKOUS&cosd=2008-03-01&coed=2009-12-31")
+LATE_FX_URL = ("https://fred.stlouisfed.org/graph/fredgraph.csv?"
+               "id=DEXKOUS&cosd=2009-12-01&coed=2017-12-31")
 
-    if early != design_audit.ROOT or late.exists():
+
+def prepare_early_snapshot(early):
+    import yfinance as yf
+
+    early.mkdir(parents=True, exist_ok=True)
+    price_path = early / "etf.csv"
+    fx_path = early / "fx.csv"
+    if not price_path.exists():
+        prices = yf.download(ASSETS, start="2008-03-01", end="2010-01-01",
+                             auto_adjust=False, threads=False, progress=False, ignore_tz=True)
+        prices["Adj Close"].to_csv(price_path)
+    # Validate the cache can be parsed, as in the original acquisition routine.
+    pd.read_csv(price_path, index_col=0, parse_dates=True)
+    if not fx_path.exists():
+        with urlopen(EARLY_FX_URL, timeout=90) as response:
+            fx_path.write_bytes(response.read())
+    pd.read_csv(fx_path, index_col=0, parse_dates=True, na_values=["."])
+
+
+def download_late_snapshot():
+    import yfinance as yf
+
+    daily = yf.download(ASSETS, start="2009-12-01", end="2018-01-01", interval="1d",
+                        auto_adjust=False, threads=False, progress=False,
+                        ignore_tz=True, group_by="column")
+    if daily.empty or "Adj Close" not in daily:
+        raise RuntimeError("Yahoo Finance에서 수정종가를 받지 못했습니다.")
+    prices = daily["Adj Close"].loc[:, ASSETS]
+    fx = pd.read_csv(LATE_FX_URL, index_col=0, parse_dates=[0], na_values=["."])
+    return prices, fx["DEXKOUS"]
+
+
+def prepare(early, late):
+    """Optional acquisition for a fresh checkout using the historical conventions."""
+    if early != EARLY_CACHE or late.exists():
         raise ValueError("Use default early cache and a new late directory")
-    design_audit.early_market()  # reuses earlier files if present
-    prices, fx = market_data.download()
+    prepare_early_snapshot(early)  # reuses earlier files if present
+    prices, fx = download_late_snapshot()
     late.mkdir(parents=True, exist_ok=False)
     prices.to_csv(late / "prices.csv")
     fx.to_csv(late / "fx.csv")

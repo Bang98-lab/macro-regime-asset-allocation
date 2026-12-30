@@ -101,10 +101,10 @@ python -m pip check
 python -m unittest discover -s tests -v
 ```
 
-의존성 충돌이 없고 테스트 요약이 `OK`여야 한다. 테스트는 온라인 호출을 모의 처리한다. 4단계의 테스트는 62개다. [5단계 합성 실험과 검정 절차](05_Analysis_Plan.md)를 포함한 v1.0은 Python 3.12에서 총 76개 테스트를 실행한다. 온라인 연결 상태는 별도로 확인한다.
+의존성 충돌이 없고 테스트 요약이 `OK`여야 한다. 테스트는 온라인 호출을 모의 처리한다. [5단계 분석 계획](05_Analysis_Plan.md)은 당시의 검증 기준을 기록한다. 현재 테스트는 최종 연구에 필요한 항목을 대상으로 실행한다. 온라인 연결 상태는 별도로 확인한다.
 
 - **재실행**　동일한 출력이 존재하면 내용을 대조한 뒤 그대로 둔다. 파일이 사라졌거나 수정됐다면 내용을 확인하고 그 실행 폴더를 다른 이름으로 백업한 후 다시 실행한다.
-- **경로 구분**　개인별 실제 시세와 파생 파일은 `data/local/`에만 보관한다. Git 상태에 해당 파일이 포함되지 않아야 한다. 예전 연구의 `market_data.py`나 `krw_study.py`를 이 단계에서 실행하지 않는다.
+- **경로 구분**　개인별 실제 시세와 파생 파일은 `data/local/`에만 보관한다. Git 상태에 해당 파일이 포함되지 않아야 한다. 예비연구의 실행 코드는 [이전 연구 보관 브랜치](https://github.com/Bang98-lab/macro-regime-asset-allocation/tree/archive/previous-research)에서 확인할 수 있다.
 - **버전 기록**　기본 설치는 [requirements.txt](../../requirements.txt)를 사용한다. [requirements-lock.txt](../../requirements-lock.txt)는 검증한 Linux·Python 3.12 환경에서 직접·간접 의존성을 기록한 목록이다. 같은 조합을 재설치하려면 별도 가상환경에서 `python -m pip install -r requirements-lock.txt`를 사용한다.
 
 ## 4. 자주 발생하는 문제
