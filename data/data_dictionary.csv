@@ -1,0 +1,275 @@
+stage,dataset,file,visibility,sample,rows,source_or_generator,column_number,column,type,unit,meaning_ko,use_ko,missing_rule_ko
+원본,원본 환율,data/raw/early/fx.csv,공개,개발 전반,479,FRED DEXKOUS 조회,1,observation_date,날짜,YYYY-MM-DD,FRED 뉴욕 정오 환율 관측일,날짜 결합·기간 식별,불허
+원본,원본 환율,data/raw/early/fx.csv,공개,개발 전반,479,FRED DEXKOUS 조회,2,DEXKOUS,실수,KRW/USD,1달러당 원화 현물환율,날짜별 달러 자산을 원화로 환산,허용; 공란 유지
+원본,원본 환율,data/raw/late/fx.csv,공개,개발 후반,2109,FRED DEXKOUS 조회,1,observation_date,날짜,YYYY-MM-DD,FRED 뉴욕 정오 환율 관측일,날짜 결합·기간 식별,불허
+원본,원본 환율,data/raw/late/fx.csv,공개,개발 후반,2109,FRED DEXKOUS 조회,2,DEXKOUS,실수,KRW/USD,1달러당 원화 현물환율,날짜별 달러 자산을 원화로 환산,허용; 공란 유지
+원본,원본 환율,data/raw/holdout/fx.csv,공개,검증,2089,FRED DEXKOUS 조회,1,observation_date,날짜,YYYY-MM-DD,FRED 뉴욕 정오 환율 관측일,날짜 결합·기간 식별,불허
+원본,원본 환율,data/raw/holdout/fx.csv,공개,검증,2089,FRED DEXKOUS 조회,2,DEXKOUS,실수,KRW/USD,1달러당 원화 현물환율,날짜별 달러 자산을 원화로 환산,허용; 공란 유지
+원본,원본 ETF 수정종가,data/local/step04/download-4427c2b3f67e/prices.csv,로컬,개발,2458,pension_data.py download / pension_holdout.py download,1,Date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+원본,원본 ETF 수정종가,data/local/step04/download-4427c2b3f67e/prices.csv,로컬,개발,2458,pension_data.py download / pension_holdout.py download,2,ACWI,실수,USD 수정종가,글로벌 주식의 분배금·분할 조정 가격,급락 분류 및 수익·위험 계산; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step04/download-4427c2b3f67e/prices.csv,로컬,개발,2458,pension_data.py download / pension_holdout.py download,3,AGG,실수,USD 수정종가,미국 종합채권의 분배금·분할 조정 가격,단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step04/download-4427c2b3f67e/prices.csv,로컬,개발,2458,pension_data.py download / pension_holdout.py download,4,IEF,실수,USD 수정종가,미국 중기국채의 분배금·분할 조정 가격,달러 수익·환율 기여와 손실 비교; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step04/download-4427c2b3f67e/prices.csv,로컬,개발,2458,pension_data.py download / pension_holdout.py download,5,GLD,실수,USD 수정종가,금의 분배금·분할 조정 가격,상관관계와 단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step04/download-4427c2b3f67e/prices.csv,로컬,개발,2458,pension_data.py download / pension_holdout.py download,6,BIL,실수,USD 수정종가,미국 단기국채의 분배금·분할 조정 가격,대체 계정의 기준 자산; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step07/download-5c385c39f333/prices.csv,로컬,검증,2012,pension_data.py download / pension_holdout.py download,1,Date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+원본,원본 ETF 수정종가,data/local/step07/download-5c385c39f333/prices.csv,로컬,검증,2012,pension_data.py download / pension_holdout.py download,2,ACWI,실수,USD 수정종가,글로벌 주식의 분배금·분할 조정 가격,급락 분류 및 수익·위험 계산; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step07/download-5c385c39f333/prices.csv,로컬,검증,2012,pension_data.py download / pension_holdout.py download,3,AGG,실수,USD 수정종가,미국 종합채권의 분배금·분할 조정 가격,단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step07/download-5c385c39f333/prices.csv,로컬,검증,2012,pension_data.py download / pension_holdout.py download,4,IEF,실수,USD 수정종가,미국 중기국채의 분배금·분할 조정 가격,달러 수익·환율 기여와 손실 비교; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step07/download-5c385c39f333/prices.csv,로컬,검증,2012,pension_data.py download / pension_holdout.py download,5,GLD,실수,USD 수정종가,금의 분배금·분할 조정 가격,상관관계와 단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+원본,원본 ETF 수정종가,data/local/step07/download-5c385c39f333/prices.csv,로컬,검증,2012,pension_data.py download / pension_holdout.py download,6,BIL,실수,USD 수정종가,미국 단기국채의 분배금·분할 조정 가격,대체 계정의 기준 자산; 가격비율로 수익률 계산,불허
+시험,합성 ETF 예제,data/examples/synthetic_etf.csv,공개,개발 달력,2458,pension_data.py demo / synthetic(),1,Date,날짜,YYYY-MM-DD,시험용 미국 거래일,날짜 결합·기간 식별,불허
+시험,합성 ETF 예제,data/examples/synthetic_etf.csv,공개,개발 달력,2458,pension_data.py demo / synthetic(),2,ACWI,실수,가상 가격,글로벌 주식에 대응하는 합성값,결합·검사 코드 시험만; 실제 성과 분석 미사용,불허
+시험,합성 ETF 예제,data/examples/synthetic_etf.csv,공개,개발 달력,2458,pension_data.py demo / synthetic(),3,AGG,실수,가상 가격,미국 종합채권에 대응하는 합성값,결합·검사 코드 시험만; 실제 성과 분석 미사용,불허
+시험,합성 ETF 예제,data/examples/synthetic_etf.csv,공개,개발 달력,2458,pension_data.py demo / synthetic(),4,IEF,실수,가상 가격,미국 중기국채에 대응하는 합성값,결합·검사 코드 시험만; 실제 성과 분석 미사용,불허
+시험,합성 ETF 예제,data/examples/synthetic_etf.csv,공개,개발 달력,2458,pension_data.py demo / synthetic(),5,GLD,실수,가상 가격,금에 대응하는 합성값,결합·검사 코드 시험만; 실제 성과 분석 미사용,불허
+시험,합성 ETF 예제,data/examples/synthetic_etf.csv,공개,개발 달력,2458,pension_data.py demo / synthetic(),6,BIL,실수,가상 가격,미국 단기국채에 대응하는 합성값,결합·검사 코드 시험만; 실제 성과 분석 미사용,불허
+전처리,미국 거래일별 환율,data/processed/fx_daily.csv,공개,개발,2458,pension_data.fx_panel / pension_holdout.verify,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+전처리,미국 거래일별 환율,data/processed/fx_daily.csv,공개,개발,2458,pension_data.fx_panel / pension_holdout.verify,2,krw_per_usd,실수,KRW/USD,1달러당 원화 환율 수준,원화 환산 및 환율 수익률 계산,허용; 원화 평가 제외
+전처리,미국 거래일별 환율,data/processed/fx_daily.csv,공개,개발,2458,pension_data.fx_panel / pension_holdout.verify,3,has_fx,불리언,True/False,같은 날 환율이 관측되면 True,원화 평가 가능 여부,불허
+전처리,미국 거래일별 환율,data/processed/holdout_fx_daily.csv,공개,검증 확인용,2012,pension_data.fx_panel / pension_holdout.verify,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+전처리,미국 거래일별 환율,data/processed/holdout_fx_daily.csv,공개,검증 확인용,2012,pension_data.fx_panel / pension_holdout.verify,2,krw_per_usd,실수,KRW/USD,1달러당 원화 환율 수준,원화 환산 및 환율 수익률 계산,허용; 원화 평가 제외
+전처리,미국 거래일별 환율,data/processed/holdout_fx_daily.csv,공개,검증 확인용,2012,pension_data.fx_panel / pension_holdout.verify,3,has_fx,불리언,True/False,같은 날 환율이 관측되면 True,원화 평가 가능 여부,불허
+전처리,평가일과 인접 기간,data/processed/endpoints.csv,공개,개발,627,pension_data.fx_panel / pension_data_audit.endpoint_grid,1,frequency,문자열,-,weekly 또는 monthly,주·월 빈도 구분,불허
+전처리,평가일과 인접 기간,data/processed/endpoints.csv,공개,개발,627,pension_data.fx_panel / pension_data_audit.endpoint_grid,2,period,문자열,-,토요일~금요일 주간 또는 달력월,frequency와 함께 기간 식별,불허
+전처리,평가일과 인접 기간,data/processed/endpoints.csv,공개,개발,627,pension_data.fx_panel / pension_data_audit.endpoint_grid,3,scheduled_date,날짜,YYYY-MM-DD,해당 기간 마지막 미국 거래일,기본 평가일,불허
+전처리,평가일과 인접 기간,data/processed/endpoints.csv,공개,개발,627,pension_data.fx_panel / pension_data_audit.endpoint_grid,4,last_common_date,날짜,YYYY-MM-DD,해당 기간에 환율도 있는 가장 늦은 미국 거래일,대안 평가일,허용; 공통일 없을 때
+전처리,평가일과 인접 기간,data/processed/endpoints.csv,공개,개발,627,pension_data.fx_panel / pension_data_audit.endpoint_grid,5,has_fx,불리언,True/False,기본 평가일 환율 유무,원화 평가 가능 여부,불허
+전처리,평가일과 인접 기간,data/processed/endpoints.csv,공개,개발,627,pension_data.fx_panel / pension_data_audit.endpoint_grid,6,exact_pair,불리언,True/False,직전·현재 기간의 기본 평가일 모두 환율 관측,기본 연속 수익률 구간 유효 여부,불허
+전처리,평가일과 인접 기간,data/processed/endpoints.csv,공개,개발,627,pension_data.fx_panel / pension_data_audit.endpoint_grid,7,common_pair,불리언,True/False,직전·현재 기간 모두 공통일 있음,대안 연속 수익률 구간 유효 여부,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,2,source,문자열,-,"download, build 또는 demo로 입력 경로 구분",출처 검증; 수익률 설명변수 미사용,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,3,ACWI,실수,USD 수정종가,글로벌 주식의 분배금·분할 조정 가격,급락 분류 및 수익·위험 계산; 가격비율로 수익률 계산,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,4,AGG,실수,USD 수정종가,미국 종합채권의 분배금·분할 조정 가격,단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,5,IEF,실수,USD 수정종가,미국 중기국채의 분배금·분할 조정 가격,달러 수익·환율 기여와 손실 비교; 가격비율로 수익률 계산,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,6,GLD,실수,USD 수정종가,금의 분배금·분할 조정 가격,상관관계와 단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,7,BIL,실수,USD 수정종가,미국 단기국채의 분배금·분할 조정 가격,대체 계정의 기준 자산; 가격비율로 수익률 계산,불허
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,8,krw_per_usd,실수,KRW/USD,1달러당 원화 환율 수준,원화 환산 및 환율 수익률 계산,허용; 원화 평가 제외
+전처리,가격·환율 결합표,data/local/step04/download-4427c2b3f67e/panel.csv,로컬,개발,2458,pension_data.py download,9,has_fx,불리언,True/False,같은 날 환율이 관측되면 True,원화 평가 가능 여부,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,2,ACWI,실수,USD 수정종가,글로벌 주식의 분배금·분할 조정 가격,급락 분류 및 수익·위험 계산; 가격비율로 수익률 계산,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,3,AGG,실수,USD 수정종가,미국 종합채권의 분배금·분할 조정 가격,단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,4,IEF,실수,USD 수정종가,미국 중기국채의 분배금·분할 조정 가격,달러 수익·환율 기여와 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,5,GLD,실수,USD 수정종가,금의 분배금·분할 조정 가격,상관관계와 단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,6,BIL,실수,USD 수정종가,미국 단기국채의 분배금·분할 조정 가격,대체 계정의 기준 자산; 가격비율로 수익률 계산,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,7,krw_per_usd,실수,KRW/USD,관측된 환율 수준,원화 환산,불허
+분석 입력,완전 관측 일별 수준,data/local/step04/inputs-4427c2b3f67e/daily.csv,로컬,개발,2435,pension_data.py inputs,8,session_number,정수,번호,전체 미국 거래일에서 1부터 센 행 번호,결측 제거 후 원래 거래일 위치 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,1,start_date,날짜,YYYY-MM-DD,직전 예정 평가일,날짜 결합·기간 식별,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,2,end_date,날짜,YYYY-MM-DD,현재 예정 평가일,날짜 결합·기간 식별,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,3,start_ACWI,실수,USD 수정종가,시작 평가일 글로벌 주식 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,4,start_AGG,실수,USD 수정종가,시작 평가일 미국 종합채권 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,5,start_IEF,실수,USD 수정종가,시작 평가일 미국 중기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,6,start_GLD,실수,USD 수정종가,시작 평가일 금 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,7,start_BIL,실수,USD 수정종가,시작 평가일 미국 단기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,8,start_krw_per_usd,실수,KRW/USD,시작 평가일 환율 수준,종료 환율 / 시작 환율 - 1로 환율 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,9,end_ACWI,실수,USD 수정종가,종료 평가일 글로벌 주식 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,10,end_AGG,실수,USD 수정종가,종료 평가일 미국 종합채권 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,11,end_IEF,실수,USD 수정종가,종료 평가일 미국 중기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,12,end_GLD,실수,USD 수정종가,종료 평가일 금 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,13,end_BIL,실수,USD 수정종가,종료 평가일 미국 단기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/weekly_pairs.csv,로컬,개발,496,pension_data.py inputs,14,end_krw_per_usd,실수,KRW/USD,종료 평가일 환율 수준,종료 환율 / 시작 환율 - 1로 환율 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,1,start_date,날짜,YYYY-MM-DD,직전 예정 평가일,날짜 결합·기간 식별,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,2,end_date,날짜,YYYY-MM-DD,현재 예정 평가일,날짜 결합·기간 식별,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,3,start_ACWI,실수,USD 수정종가,시작 평가일 글로벌 주식 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,4,start_AGG,실수,USD 수정종가,시작 평가일 미국 종합채권 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,5,start_IEF,실수,USD 수정종가,시작 평가일 미국 중기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,6,start_GLD,실수,USD 수정종가,시작 평가일 금 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,7,start_BIL,실수,USD 수정종가,시작 평가일 미국 단기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,8,start_krw_per_usd,실수,KRW/USD,시작 평가일 환율 수준,종료 환율 / 시작 환율 - 1로 환율 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,9,end_ACWI,실수,USD 수정종가,종료 평가일 글로벌 주식 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,10,end_AGG,실수,USD 수정종가,종료 평가일 미국 종합채권 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,11,end_IEF,실수,USD 수정종가,종료 평가일 미국 중기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,12,end_GLD,실수,USD 수정종가,종료 평가일 금 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,13,end_BIL,실수,USD 수정종가,종료 평가일 미국 단기국채 수정종가,종료값 / 시작값 - 1로 달러 수익률 확인,불허
+분석 입력,주간·월간 시작/종료 가격 쌍,data/local/step04/inputs-4427c2b3f67e/monthly_pairs.csv,로컬,개발,115,pension_data.py inputs,14,end_krw_per_usd,실수,KRW/USD,종료 평가일 환율 수준,종료 환율 / 시작 환율 - 1로 환율 수익률 확인,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,2,ACWI,실수,USD 수정종가,글로벌 주식의 분배금·분할 조정 가격,급락 분류 및 수익·위험 계산; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,3,AGG,실수,USD 수정종가,미국 종합채권의 분배금·분할 조정 가격,단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,4,IEF,실수,USD 수정종가,미국 중기국채의 분배금·분할 조정 가격,달러 수익·환율 기여와 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,5,GLD,실수,USD 수정종가,금의 분배금·분할 조정 가격,상관관계와 단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,6,BIL,실수,USD 수정종가,미국 단기국채의 분배금·분할 조정 가격,대체 계정의 기준 자산; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,7,krw_per_usd,실수,KRW/USD,1달러당 원화 환율 수준,원화 환산 및 환율 수익률 계산,허용; 원화 평가 제외
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,8,has_fx,불리언,True/False,같은 날 환율이 관측되면 True,원화 평가 가능 여부,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,9,monthly_review,불리언,True/False,초일·종료일 제외 월말 판단일,월말 비중 판단,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,10,quarterly_review,불리언,True/False,월말 판단일 중 3·6·9·12월,분기 정책 판단,불허
+분석 입력,전체 거래일 매매 입력,data/local/step04/rebalance-4427c2b3f67e/sessions.csv,로컬,개발,2458,pension_data.py rebalance / pension_holdout.py run,11,possible_fill,불리언,True/False,직전 거래일이 월말 판단일,다음 거래일 종가 매매 가능 여부,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,2,ACWI,실수,USD 수정종가,글로벌 주식의 분배금·분할 조정 가격,급락 분류 및 수익·위험 계산; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,3,AGG,실수,USD 수정종가,미국 종합채권의 분배금·분할 조정 가격,단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,4,IEF,실수,USD 수정종가,미국 중기국채의 분배금·분할 조정 가격,달러 수익·환율 기여와 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,5,GLD,실수,USD 수정종가,금의 분배금·분할 조정 가격,상관관계와 단기국채 대체 손실 비교; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,6,BIL,실수,USD 수정종가,미국 단기국채의 분배금·분할 조정 가격,대체 계정의 기준 자산; 가격비율로 수익률 계산,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,7,krw_per_usd,실수,KRW/USD,1달러당 원화 환율 수준,원화 환산 및 환율 수익률 계산,허용; 원화 평가 제외
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,8,has_fx,불리언,True/False,같은 날 환율이 관측되면 True,원화 평가 가능 여부,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,9,monthly_review,불리언,True/False,초일·종료일 제외 월말 판단일,월말 비중 판단,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,10,quarterly_review,불리언,True/False,월말 판단일 중 3·6·9·12월,분기 정책 판단,불허
+분석 입력,전체 거래일 매매 입력,data/local/step07/holdout-5c385c39f333/sessions.csv,로컬,검증,2012,pension_data.py rebalance / pension_holdout.py run,11,possible_fill,불리언,True/False,직전 거래일이 월말 판단일,다음 거래일 종가 매매 가능 여부,불허
+분석 입력,리밸런싱 일정,docs/pension/04_3_calendar.csv,공개,개발,116,pension_data.py rebalance,1,review_date,날짜,YYYY-MM-DD,월말 종가 기준 판단일,주문 판단,불허
+분석 입력,리밸런싱 일정,docs/pension/04_3_calendar.csv,공개,개발,116,pension_data.py rebalance,2,quarterly_review,불리언,True/False,판단일이 분기말인지,분기 정책 적용,불허
+분석 입력,리밸런싱 일정,docs/pension/04_3_calendar.csv,공개,개발,116,pension_data.py rebalance,3,review_has_fx,불리언,True/False,판단일 환율 관측 여부,판단일 원화 평가 검사,불허
+분석 입력,리밸런싱 일정,docs/pension/04_3_calendar.csv,공개,개발,116,pension_data.py rebalance,4,next_close,날짜,YYYY-MM-DD,판단일 다음 미국 거래일,주문 처리 시점,불허
+분석 입력,리밸런싱 일정,docs/pension/04_3_calendar.csv,공개,개발,116,pension_data.py rebalance,5,fill_has_fx,불리언,True/False,다음 거래일 환율 관측 여부,체결일 원화 평가 검사,불허
+분석 입력,리밸런싱 일정,data/local/step04/rebalance-4427c2b3f67e/review_calendar.csv,로컬,개발,116,pension_data.py rebalance,1,review_date,날짜,YYYY-MM-DD,월말 종가 기준 판단일,주문 판단,불허
+분석 입력,리밸런싱 일정,data/local/step04/rebalance-4427c2b3f67e/review_calendar.csv,로컬,개발,116,pension_data.py rebalance,2,quarterly_review,불리언,True/False,판단일이 분기말인지,분기 정책 적용,불허
+분석 입력,리밸런싱 일정,data/local/step04/rebalance-4427c2b3f67e/review_calendar.csv,로컬,개발,116,pension_data.py rebalance,3,review_has_fx,불리언,True/False,판단일 환율 관측 여부,판단일 원화 평가 검사,불허
+분석 입력,리밸런싱 일정,data/local/step04/rebalance-4427c2b3f67e/review_calendar.csv,로컬,개발,116,pension_data.py rebalance,4,next_close,날짜,YYYY-MM-DD,판단일 다음 미국 거래일,주문 처리 시점,불허
+분석 입력,리밸런싱 일정,data/local/step04/rebalance-4427c2b3f67e/review_calendar.csv,로컬,개발,116,pension_data.py rebalance,5,fill_has_fx,불리언,True/False,다음 거래일 환율 관측 여부,체결일 원화 평가 검사,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,1,start_date,날짜,YYYY-MM-DD,직전 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,2,end_date,날짜,YYYY-MM-DD,현재 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,3,ACWI,실수,소수 수익률,글로벌 주식의 종료 수정종가 / 시작 수정종가 - 1,급락 분류 및 수익·위험 계산,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,4,AGG,실수,소수 수익률,미국 종합채권의 종료 수정종가 / 시작 수정종가 - 1,단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,5,IEF,실수,소수 수익률,미국 중기국채의 종료 수정종가 / 시작 수정종가 - 1,달러 수익·환율 기여와 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,6,GLD,실수,소수 수익률,금의 종료 수정종가 / 시작 수정종가 - 1,상관관계와 단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,7,BIL,실수,소수 수익률,미국 단기국채의 종료 수정종가 / 시작 수정종가 - 1,대체 계정의 기준 자산,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,8,krw_per_usd,실수,소수 수익률,종료 환율 / 시작 환율 - 1,환율 변동 기여 및 원화 수익률,허용; 양쪽 환율 중 하나 없을 때
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,9,valid_fx,불리언,True/False,양 평가일에 환율이 있어 환율 수익률을 계산할 수 있음,원화 손실·상관 검정 표본 선택,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,1,start_date,날짜,YYYY-MM-DD,직전 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,2,end_date,날짜,YYYY-MM-DD,현재 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,3,ACWI,실수,소수 수익률,글로벌 주식의 종료 수정종가 / 시작 수정종가 - 1,급락 분류 및 수익·위험 계산,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,4,AGG,실수,소수 수익률,미국 종합채권의 종료 수정종가 / 시작 수정종가 - 1,단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,5,IEF,실수,소수 수익률,미국 중기국채의 종료 수정종가 / 시작 수정종가 - 1,달러 수익·환율 기여와 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,6,GLD,실수,소수 수익률,금의 종료 수정종가 / 시작 수정종가 - 1,상관관계와 단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,7,BIL,실수,소수 수익률,미국 단기국채의 종료 수정종가 / 시작 수정종가 - 1,대체 계정의 기준 자산,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,8,krw_per_usd,실수,소수 수익률,종료 환율 / 시작 환율 - 1,환율 변동 기여 및 원화 수익률,허용; 양쪽 환율 중 하나 없을 때
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/monthly.csv,로컬,개발,117,pension_development.py / pension_holdout.py run,9,valid_fx,불리언,True/False,양 평가일에 환율이 있어 환율 수익률을 계산할 수 있음,원화 손실·상관 검정 표본 선택,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,1,start_date,날짜,YYYY-MM-DD,직전 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,2,end_date,날짜,YYYY-MM-DD,현재 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,3,ACWI,실수,소수 수익률,글로벌 주식의 종료 수정종가 / 시작 수정종가 - 1,급락 분류 및 수익·위험 계산,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,4,AGG,실수,소수 수익률,미국 종합채권의 종료 수정종가 / 시작 수정종가 - 1,단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,5,IEF,실수,소수 수익률,미국 중기국채의 종료 수정종가 / 시작 수정종가 - 1,달러 수익·환율 기여와 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,6,GLD,실수,소수 수익률,금의 종료 수정종가 / 시작 수정종가 - 1,상관관계와 단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,7,BIL,실수,소수 수익률,미국 단기국채의 종료 수정종가 / 시작 수정종가 - 1,대체 계정의 기준 자산,불허
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,8,krw_per_usd,실수,소수 수익률,종료 환율 / 시작 환율 - 1,환율 변동 기여 및 원화 수익률,허용; 양쪽 환율 중 하나 없을 때
+분석 데이터,주간·월간 수익률,data/local/step06/development-4427c2b3f67e/weekly_common.csv,로컬,개발,508,pension_development.py / pension_holdout.py run,9,valid_fx,불리언,True/False,양 평가일에 환율이 있어 환율 수익률을 계산할 수 있음,원화 손실·상관 검정 표본 선택,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,1,start_date,날짜,YYYY-MM-DD,직전 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,2,end_date,날짜,YYYY-MM-DD,현재 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,3,ACWI,실수,소수 수익률,글로벌 주식의 종료 수정종가 / 시작 수정종가 - 1,급락 분류 및 수익·위험 계산,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,4,AGG,실수,소수 수익률,미국 종합채권의 종료 수정종가 / 시작 수정종가 - 1,단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,5,IEF,실수,소수 수익률,미국 중기국채의 종료 수정종가 / 시작 수정종가 - 1,달러 수익·환율 기여와 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,6,GLD,실수,소수 수익률,금의 종료 수정종가 / 시작 수정종가 - 1,상관관계와 단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,7,BIL,실수,소수 수익률,미국 단기국채의 종료 수정종가 / 시작 수정종가 - 1,대체 계정의 기준 자산,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,8,krw_per_usd,실수,소수 수익률,종료 환율 / 시작 환율 - 1,환율 변동 기여 및 원화 수익률,허용; 양쪽 환율 중 하나 없을 때
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,9,valid_fx,불리언,True/False,양 평가일에 환율이 있어 환율 수익률을 계산할 수 있음,원화 손실·상관 검정 표본 선택,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,1,start_date,날짜,YYYY-MM-DD,직전 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,2,end_date,날짜,YYYY-MM-DD,현재 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,3,ACWI,실수,소수 수익률,글로벌 주식의 종료 수정종가 / 시작 수정종가 - 1,급락 분류 및 수익·위험 계산,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,4,AGG,실수,소수 수익률,미국 종합채권의 종료 수정종가 / 시작 수정종가 - 1,단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,5,IEF,실수,소수 수익률,미국 중기국채의 종료 수정종가 / 시작 수정종가 - 1,달러 수익·환율 기여와 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,6,GLD,실수,소수 수익률,금의 종료 수정종가 / 시작 수정종가 - 1,상관관계와 단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,7,BIL,실수,소수 수익률,미국 단기국채의 종료 수정종가 / 시작 수정종가 - 1,대체 계정의 기준 자산,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,8,krw_per_usd,실수,소수 수익률,종료 환율 / 시작 환율 - 1,환율 변동 기여 및 원화 수익률,허용; 양쪽 환율 중 하나 없을 때
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/monthly.csv,로컬,검증,96,pension_development.py / pension_holdout.py run,9,valid_fx,불리언,True/False,양 평가일에 환율이 있어 환율 수익률을 계산할 수 있음,원화 손실·상관 검정 표본 선택,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,1,start_date,날짜,YYYY-MM-DD,직전 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,2,end_date,날짜,YYYY-MM-DD,현재 기간 평가일,날짜 결합·기간 식별,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,3,ACWI,실수,소수 수익률,글로벌 주식의 종료 수정종가 / 시작 수정종가 - 1,급락 분류 및 수익·위험 계산,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,4,AGG,실수,소수 수익률,미국 종합채권의 종료 수정종가 / 시작 수정종가 - 1,단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,5,IEF,실수,소수 수익률,미국 중기국채의 종료 수정종가 / 시작 수정종가 - 1,달러 수익·환율 기여와 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,6,GLD,실수,소수 수익률,금의 종료 수정종가 / 시작 수정종가 - 1,상관관계와 단기국채 대체 손실 비교,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,7,BIL,실수,소수 수익률,미국 단기국채의 종료 수정종가 / 시작 수정종가 - 1,대체 계정의 기준 자산,불허
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,8,krw_per_usd,실수,소수 수익률,종료 환율 / 시작 환율 - 1,환율 변동 기여 및 원화 수익률,허용; 양쪽 환율 중 하나 없을 때
+분석 데이터,주간·월간 수익률,data/local/step07/holdout-5c385c39f333/weekly_common.csv,로컬,검증,417,pension_development.py / pension_holdout.py run,9,valid_fx,불리언,True/False,양 평가일에 환율이 있어 환율 수익률을 계산할 수 있음,원화 손실·상관 검정 표본 선택,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,1,start_date,날짜,YYYY-MM-DD,급락 판정 주의 시작일,날짜 결합·기간 식별,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,2,end_date,날짜,YYYY-MM-DD,급락 판정 주의 종료일,날짜 결합·기간 식별,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,3,valid_fx,불리언,True/False,구간 환율 수익률 관측 가능,원화 비교 표본,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,4,stress,불리언,True/False,개발 구간에서 고정한 ACWI 달러 하위 10% 경계 이하의 음수 수익 주,급락 주 분류,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,5,bond,실수,소수 수익률,IEF 달러 수익률,RQ1 채권 자체 기여,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,6,fx,실수,소수 수익률,원·달러 환율 수익률,RQ1 환율 기여,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,7,cross,실수,소수 수익률,IEF 달러 수익률 × 환율 수익률,RQ1 교차항,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,8,base_krw,실수,소수 수익률,기준 고정 비중 계정의 원화 수익률,RQ2 기준 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,9,IEF_to_BIL_krw,실수,소수 수익률,IEF 편입액 전부를 BIL로 대체한 계정의 원화 수익률,RQ2 대체 계정 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,10,IEF_effect_bp,실수,bp,"대체 계정의 양의 손실 - 기준 계정의 양의 손실을 10,000배",양수이면 해당 자산 보유가 손실 감소; paired 검정,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,11,AGG_to_BIL_krw,실수,소수 수익률,AGG 편입액 전부를 BIL로 대체한 계정의 원화 수익률,RQ2 대체 계정 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,12,AGG_effect_bp,실수,bp,"대체 계정의 양의 손실 - 기준 계정의 양의 손실을 10,000배",양수이면 해당 자산 보유가 손실 감소; paired 검정,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,13,GLD_to_BIL_krw,실수,소수 수익률,GLD 편입액 전부를 BIL로 대체한 계정의 원화 수익률,RQ2 대체 계정 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,14,GLD_effect_bp,실수,bp,"대체 계정의 양의 손실 - 기준 계정의 양의 손실을 10,000배",양수이면 해당 자산 보유가 손실 감소; paired 검정,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step06/development-4427c2b3f67e/weekly_effects.csv,로컬,개발,508,pension_protocol.paired_effects / pension_development.allocation,15,event,정수,사건 ID,급락 사건 번호; 비급락 주는 0,연속 급락 사건 단위 민감도,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,1,start_date,날짜,YYYY-MM-DD,급락 판정 주의 시작일,날짜 결합·기간 식별,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,2,end_date,날짜,YYYY-MM-DD,급락 판정 주의 종료일,날짜 결합·기간 식별,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,3,valid_fx,불리언,True/False,구간 환율 수익률 관측 가능,원화 비교 표본,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,4,stress,불리언,True/False,개발 구간에서 고정한 ACWI 달러 하위 10% 경계 이하의 음수 수익 주,급락 주 분류,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,5,bond,실수,소수 수익률,IEF 달러 수익률,RQ1 채권 자체 기여,불허
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,6,fx,실수,소수 수익률,원·달러 환율 수익률,RQ1 환율 기여,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,7,cross,실수,소수 수익률,IEF 달러 수익률 × 환율 수익률,RQ1 교차항,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,8,base_krw,실수,소수 수익률,기준 고정 비중 계정의 원화 수익률,RQ2 기준 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,9,IEF_to_BIL_krw,실수,소수 수익률,IEF 편입액 전부를 BIL로 대체한 계정의 원화 수익률,RQ2 대체 계정 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,10,IEF_effect_bp,실수,bp,"대체 계정의 양의 손실 - 기준 계정의 양의 손실을 10,000배",양수이면 해당 자산 보유가 손실 감소; paired 검정,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,11,AGG_to_BIL_krw,실수,소수 수익률,AGG 편입액 전부를 BIL로 대체한 계정의 원화 수익률,RQ2 대체 계정 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,12,AGG_effect_bp,실수,bp,"대체 계정의 양의 손실 - 기준 계정의 양의 손실을 10,000배",양수이면 해당 자산 보유가 손실 감소; paired 검정,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,13,GLD_to_BIL_krw,실수,소수 수익률,GLD 편입액 전부를 BIL로 대체한 계정의 원화 수익률,RQ2 대체 계정 손실,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,14,GLD_effect_bp,실수,bp,"대체 계정의 양의 손실 - 기준 계정의 양의 손실을 10,000배",양수이면 해당 자산 보유가 손실 감소; paired 검정,허용; 환율 결측
+분석 데이터,급락 주별 손실 및 환율 기여,data/local/step07/holdout-5c385c39f333/weekly_effects.csv,로컬,검증,417,pension_protocol.paired_effects / pension_development.allocation,15,event,정수,사건 ID,급락 사건 번호; 비급락 주는 0,연속 급락 사건 단위 민감도,불허
+분석 결과,사건 하나씩 제외한 평균,data/local/step06/development-4427c2b3f67e/leave_one_event.csv,로컬,개발,29,pension_protocol.episode_sensitivity,1,event,정수,사건 ID,제외 대상 급락 사건 번호,사건별 민감도 식별,불허
+분석 결과,사건 하나씩 제외한 평균,data/local/step06/development-4427c2b3f67e/leave_one_event.csv,로컬,개발,29,pension_protocol.episode_sensitivity,2,weeks,정수,주,제외 사건에 포함된 유효 급락 주 수,특정 사건의 표본 비중 확인,불허
+분석 결과,사건 하나씩 제외한 평균,data/local/step06/development-4427c2b3f67e/leave_one_event.csv,로컬,개발,29,pension_protocol.episode_sensitivity,3,mean_without_bp,실수,bp,해당 사건 제외 후 IEF 손실 감소 평균,단일 위기가 결과를 좌우하는지 확인,허용; 남은 표본이 없을 때
+분석 결과,사건 하나씩 제외한 평균,data/local/step07/holdout-5c385c39f333/leave_one_event.csv,로컬,검증,26,pension_protocol.episode_sensitivity,1,event,정수,사건 ID,제외 대상 급락 사건 번호,사건별 민감도 식별,불허
+분석 결과,사건 하나씩 제외한 평균,data/local/step07/holdout-5c385c39f333/leave_one_event.csv,로컬,검증,26,pension_protocol.episode_sensitivity,2,weeks,정수,주,제외 사건에 포함된 유효 급락 주 수,특정 사건의 표본 비중 확인,불허
+분석 결과,사건 하나씩 제외한 평균,data/local/step07/holdout-5c385c39f333/leave_one_event.csv,로컬,검증,26,pension_protocol.episode_sensitivity,3,mean_without_bp,실수,bp,해당 사건 제외 후 IEF 손실 감소 평균,단일 위기가 결과를 좌우하는지 확인,허용; 남은 표본이 없을 때
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,2,usd,실수,USD,매매 비용 차감 후 계정 평가액; 초기 1 USD로 정규화,일별 보유량·달러 가치 이월,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,3,krw,실수,KRW,당일 USD 평가액 × 환율; 초기 달러 1 기준,원화 누적 성과와 위험,허용; 환율 결측
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,4,signal,불리언,True/False,해당일 종가 기준 다음 거래일에 처리할 주문 결정 여부,판단일 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,5,order_processed,불리언,True/False,직전 거래일의 주문이 이 날 처리되었는지,시차·매매일 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,6,gross_usd,실수,USD,매수·매도 금액 절댓값의 합,거래비용과 회전율 산출,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,7,fee_usd,실수,USD,총 매매액 × 편도 비용률,수수료 차감 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,8,w_ACWI,실수,소수 비중,글로벌 주식의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,9,w_AGG,실수,소수 비중,미국 종합채권의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,10,w_IEF,실수,소수 비중,미국 중기국채의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,11,w_GLD,실수,소수 비중,금의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,12,w_BIL,실수,소수 비중,미국 단기국채의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step06/development-4427c2b3f67e/ledger_base.csv,로컬,개발,12290,pension_rebalance.ledger / pension_development.backtests,13,policy,문자열,-,"hold, quarter, band, partial, asymmetric 중 하나",정책별 일별 장부 구분,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,1,date,날짜,YYYY-MM-DD,미국 거래일,날짜 결합·기간 식별,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,2,usd,실수,USD,매매 비용 차감 후 계정 평가액; 초기 1 USD로 정규화,일별 보유량·달러 가치 이월,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,3,krw,실수,KRW,당일 USD 평가액 × 환율; 초기 달러 1 기준,원화 누적 성과와 위험,허용; 환율 결측
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,4,signal,불리언,True/False,해당일 종가 기준 다음 거래일에 처리할 주문 결정 여부,판단일 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,5,order_processed,불리언,True/False,직전 거래일의 주문이 이 날 처리되었는지,시차·매매일 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,6,gross_usd,실수,USD,매수·매도 금액 절댓값의 합,거래비용과 회전율 산출,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,7,fee_usd,실수,USD,총 매매액 × 편도 비용률,수수료 차감 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,8,w_ACWI,실수,소수 비중,글로벌 주식의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,9,w_AGG,실수,소수 비중,미국 종합채권의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,10,w_IEF,실수,소수 비중,미국 중기국채의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,11,w_GLD,실수,소수 비중,금의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,12,w_BIL,실수,소수 비중,미국 단기국채의 비용 차감 후 보유 비중,보유 비중 합계 및 리밸런싱 검산,불허
+분석 결과,일별 백테스트 장부,data/local/step07/holdout-5c385c39f333/ledger_base.csv,로컬,검증,10060,pension_rebalance.ledger / pension_development.backtests,13,policy,문자열,-,"hold, quarter, band, partial, asymmetric 중 하나",정책별 일별 장부 구분,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,1,cost_bp,정수,bp,편도 매매 비용 가정,비용 시나리오 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,2,policy,문자열,-,"hold(보유), quarter(분기 복원), band(밴드 전부 복원), partial(절반 복원), asymmetric(55~63% 전부 복원)",규칙별 성과 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,3,cagr,실수,소수 수익률/년,원화 비용 차감 평가액의 연복리 성장률,장기 수익성 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,4,max_drawdown,실수,소수 손실률,관측 원화 평가액의 고점 대비 최대 하락률,누적 손실 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,5,recovery_days,정수,달력일,최대 낙폭 저점부터 이전 고점을 회복한 날까지,회복 기간 비교,허용; 미회복
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,6,valid_months,정수,월,연속 월말 원화 평가가 모두 가능한 구간 수,ES 표본 확인,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,7,es90,실수,소수 손실률,월 수익률 하위 10%의 평균 손실; 경계 관측은 분할 반영,꼬리손실 비교,허용; 유효 월 부족
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,8,turnover_per_year,실수,소수/년,일별 총 매매액 / (2 × 매매 전 평가액)의 연간 합계 환산,거래 규모 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,9,trades,정수,거래일,실제 양의 회전율이 발생한 날 수,매매 빈도 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,10,max_gap_pp,실수,%p,주식 비중 60%와의 최대 절대 차이,목표 이탈 정도,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/06_policies.csv,공개,개발,20,pension_development.backtests / pension_holdout.py run,11,outside_5pp_days,정수,거래일,종가 주식 비중이 55~65% 밖인 날 수,비중 허용범위 이탈 기간,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,1,cost_bp,정수,bp,편도 매매 비용 가정,비용 시나리오 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,2,policy,문자열,-,"hold(보유), quarter(분기 복원), band(밴드 전부 복원), partial(절반 복원), asymmetric(55~63% 전부 복원)",규칙별 성과 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,3,cagr,실수,소수 수익률/년,원화 비용 차감 평가액의 연복리 성장률,장기 수익성 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,4,max_drawdown,실수,소수 손실률,관측 원화 평가액의 고점 대비 최대 하락률,누적 손실 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,5,recovery_days,정수,달력일,최대 낙폭 저점부터 이전 고점을 회복한 날까지,회복 기간 비교,허용; 미회복
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,6,valid_months,정수,월,연속 월말 원화 평가가 모두 가능한 구간 수,ES 표본 확인,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,7,es90,실수,소수 손실률,월 수익률 하위 10%의 평균 손실; 경계 관측은 분할 반영,꼬리손실 비교,허용; 유효 월 부족
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,8,turnover_per_year,실수,소수/년,일별 총 매매액 / (2 × 매매 전 평가액)의 연간 합계 환산,거래 규모 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,9,trades,정수,거래일,실제 양의 회전율이 발생한 날 수,매매 빈도 비교,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,10,max_gap_pp,실수,%p,주식 비중 60%와의 최대 절대 차이,목표 이탈 정도,불허
+공개 집계,정책·비용별 백테스트 결과,docs/pension/07_policies.csv,공개,검증,20,pension_development.backtests / pension_holdout.py run,11,outside_5pp_days,정수,거래일,종가 주식 비중이 55~65% 밖인 날 수,비중 허용범위 이탈 기간,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,1,cost_bp,정수,bp,편도 매매 비용 가정,비용 시나리오 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,2,policy,문자열,-,"hold(보유), quarter(분기 복원), band(밴드 전부 복원), partial(절반 복원), asymmetric(55~63% 전부 복원)",규칙별 성과 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,3,cagr,실수,소수 수익률/년,원화 비용 차감 평가액의 연복리 성장률,장기 수익성 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,4,max_drawdown,실수,소수 손실률,관측 원화 평가액의 고점 대비 최대 하락률,누적 손실 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,5,recovery_days,정수,달력일,최대 낙폭 저점부터 이전 고점을 회복한 날까지,회복 기간 비교,허용; 미회복
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,6,valid_months,정수,월,연속 월말 원화 평가가 모두 가능한 구간 수,ES 표본 확인,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,7,es90,실수,소수 손실률,월 수익률 하위 10%의 평균 손실; 경계 관측은 분할 반영,꼬리손실 비교,허용; 유효 월 부족
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,8,turnover_per_year,실수,소수/년,일별 총 매매액 / (2 × 매매 전 평가액)의 연간 합계 환산,거래 규모 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,9,trades,정수,거래일,실제 양의 회전율이 발생한 날 수,매매 빈도 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,10,max_gap_pp,실수,%p,주식 비중 60%와의 최대 절대 차이,목표 이탈 정도,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step06/development-4427c2b3f67e/06_policies.csv,로컬 복사본,개발,20,pension_development.backtests / pension_holdout.py run,11,outside_5pp_days,정수,거래일,종가 주식 비중이 55~65% 밖인 날 수,비중 허용범위 이탈 기간,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,1,cost_bp,정수,bp,편도 매매 비용 가정,비용 시나리오 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,2,policy,문자열,-,"hold(보유), quarter(분기 복원), band(밴드 전부 복원), partial(절반 복원), asymmetric(55~63% 전부 복원)",규칙별 성과 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,3,cagr,실수,소수 수익률/년,원화 비용 차감 평가액의 연복리 성장률,장기 수익성 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,4,max_drawdown,실수,소수 손실률,관측 원화 평가액의 고점 대비 최대 하락률,누적 손실 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,5,recovery_days,정수,달력일,최대 낙폭 저점부터 이전 고점을 회복한 날까지,회복 기간 비교,허용; 미회복
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,6,valid_months,정수,월,연속 월말 원화 평가가 모두 가능한 구간 수,ES 표본 확인,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,7,es90,실수,소수 손실률,월 수익률 하위 10%의 평균 손실; 경계 관측은 분할 반영,꼬리손실 비교,허용; 유효 월 부족
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,8,turnover_per_year,실수,소수/년,일별 총 매매액 / (2 × 매매 전 평가액)의 연간 합계 환산,거래 규모 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,9,trades,정수,거래일,실제 양의 회전율이 발생한 날 수,매매 빈도 비교,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,10,max_gap_pp,실수,%p,주식 비중 60%와의 최대 절대 차이,목표 이탈 정도,불허
+공개 집계,정책·비용별 백테스트 결과,data/local/step07/holdout-5c385c39f333/07_policies.csv,로컬 복사본,검증,20,pension_development.backtests / pension_holdout.py run,11,outside_5pp_days,정수,거래일,종가 주식 비중이 55~65% 밖인 날 수,비중 허용범위 이탈 기간,불허
