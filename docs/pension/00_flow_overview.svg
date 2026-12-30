@@ -15,14 +15,14 @@
 <text x="861" y="126" font-size="18" fill="#936011" font-weight="700" text-anchor="start">결과·판단</text>
 <rect x="35" y="153" width="1050" height="134" rx="14" fill="#F0EAFE" stroke="#65439B" stroke-width="1.5"/>
 <rect x="38" y="165" width="5" height="110" rx="2" fill="#65439B" stroke="none" stroke-width="1.5"/>
-<text x="58" y="187" font-size="25" fill="#65439B" font-weight="700" text-anchor="start">1  연구 질문과 검정 계획</text>
+<text x="58" y="187" font-size="25" fill="#65439B" font-weight="700" text-anchor="start">1  연구 질문과 가설</text>
 <text x="58" y="219" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">RQ1  국채 수익과 달러 강세 중 무엇이 손실을 방어했나?</text>
 <text x="58" y="247" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">RQ2  평소 분산 효과가 급락기에도 유지되나?</text>
 <text x="58" y="275" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">RQ3  어떤 리밸런싱 규칙이 비용·위험·성과를 바꾸나?</text>
 <polyline points="560,287 560,314" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
 <rect x="35" y="315" width="1050" height="125" rx="14" fill="#FFFFFF" stroke="#526F82" stroke-width="1.5"/>
 <rect x="38" y="327" width="5" height="101" rx="2" fill="#526F82" stroke="none" stroke-width="1.5"/>
-<text x="58" y="349" font-size="25" fill="#526F82" font-weight="700" text-anchor="start">2  원본 확보와 날짜 정리</text>
+<text x="58" y="349" font-size="25" fill="#526F82" font-weight="700" text-anchor="start">2  원본 확보·자료 점검·분석 기준 고정</text>
 <text x="58" y="381" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">Yahoo Finance → ETF 수정종가 prices.csv  (로컬)</text>
 <text x="58" y="409" font-size="21" fill="#152F42" font-weight="400" text-anchor="start">FRED → 원·달러 환율 fx.csv  (공개)  +  XNYS 미국 거래일</text>
 <polyline points="560,440 560,463 289,463 289,490" fill="none" stroke="#526F82" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" marker-end="url(#arrow)"/>
